@@ -1,0 +1,38 @@
+version: 1
+managers: [npm]
+updates:
+  defaults:
+    major: report
+    minor: propose
+    patch: propose
+    other: report
+    prereleases: false
+  groups:
+    react:
+      ecosystem: npm
+      packages: ["react", "react-dom", "@types/react", "@types/react-dom"]
+      manifests: [package.json]
+    tanstack-start-router:
+      ecosystem: npm
+      packages: ["@tanstack/react-start", "@tanstack/react-router"]
+      manifests: [package.json]
+    tanstack-libraries:
+      ecosystem: npm
+      packages: ["@tanstack/react-query", "@tanstack/react-form", "@tanstack/react-table"]
+      manifests: [package.json]
+    tailwindcss:
+      ecosystem: npm
+      packages: ["tailwindcss", "@tailwindcss/vite"]
+      manifests: [package.json]
+    vite:
+      ecosystem: npm
+      packages: ["vite", "@vitejs/plugin-react", "rollup-plugin-visualizer"]
+      manifests: [package.json]
+    oxc:
+      ecosystem: npm
+      packages: ["oxlint", "oxfmt"]
+      manifests: [package.json]
+    testing:
+      ecosystem: npm
+      packages: ["vitest", "happy-dom", "msw", "@playwright/test"]
+      manifests: [package.json]

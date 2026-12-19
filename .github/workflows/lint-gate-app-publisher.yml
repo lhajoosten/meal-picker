@@ -1,0 +1,24 @@
+name: Publish Lint Gate advisory check
+
+on:
+  workflow_run:
+    workflows: [Source complexity]
+    types: [completed]
+
+permissions:
+  actions: read
+  contents: read
+  pull-requests: read
+
+jobs:
+  advisory:
+    uses: lhajoosten/lint-gate/.github/workflows/publish-app-check.yml@08f623156851b64e92a8525f121faab1f9def33c # v0.9.1
+    with:
+      enabled: true
+      publish-conversations: true
+      app-id: "5874043"
+      source-workflow: source-complexity.yml
+      scanner-workflow: lhajoosten/lint-gate/.github/workflows/source-complexity.yml@08f623156851b64e92a8525f121faab1f9def33c # v0.9.1
+      analysis-job: complexity / complexity
+    secrets:
+      app-private-key: ${{ secrets.LINT_GATE_PRIVATE_KEY }}
