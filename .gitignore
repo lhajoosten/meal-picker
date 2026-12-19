@@ -223,6 +223,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-src/routeTree.gen.ts
+# src/routeTree.gen.ts
 node_modules/
 !AGENTS.md

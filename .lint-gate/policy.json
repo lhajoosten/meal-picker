@@ -1,0 +1,46 @@
+{
+  "mode": "strict",
+  "allow_empty": false,
+  "include": ["src/**"],
+  "exclude": ["**/node_modules/**", "**/dist/**", "src/routeTree.gen.ts", "src/test/**"],
+  "limits": { "typescript": 10, "tsx": 10 },
+  "cognitive_limits": { "typescript": 12, "tsx": 12 },
+  "callable_line_limits": { "typescript": 50, "tsx": 50 },
+  "nesting_limits": { "typescript": 3, "tsx": 3 },
+  "parameter_limits": { "typescript": 5, "tsx": 5 },
+  "duplication": { "minimum_tokens": 50 },
+  "finally_exit": true,
+  "empty_handler": true,
+  "architecture": {
+    "roots": ["src/router.tsx"],
+    "rules": {
+      "forbidden": [
+        {
+          "name": "no-cross-feature-internals",
+          "severity": "error",
+          "from": { "path": "^src/features/([^/]+)/" },
+          "to": {
+            "path": "^src/features/([^/]+)/",
+            "pathNot": ["^src/features/$1/", "^src/features/[^/]+/index\\.ts$"]
+          }
+        },
+        {
+          "name": "no-server-in-components",
+          "severity": "error",
+          "from": { "path": "^src/(components/|features/[^/]+/components/)" },
+          "to": { "path": "^src/server/" }
+        }
+      ]
+    }
+  },
+  "severities": {
+    "nesting-depth": "error",
+    "parameter-count": "error",
+    "cyclomatic-complexity": "error",
+    "cognitive-complexity": "error",
+    "callable-lines": "error",
+    "source-duplication": "error",
+    "finally-exit": "error",
+    "empty-handler": "error"
+  }
+}

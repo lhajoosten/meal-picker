@@ -11,7 +11,16 @@
     "typescript/consistent-type-imports": "warn",
     "import/no-duplicates": "error",
     "import/no-cycle": "error",
-    "react/react-in-jsx-scope": "off"
+    "react/react-in-jsx-scope": "off",
+    "eslint/complexity": ["error", { "max": 10 }],
+    "eslint/max-depth": ["error", { "max": 3 }],
+    "eslint/max-params": ["error", { "max": 4 }],
+    "eslint/max-nested-callbacks": ["error", { "max": 3 }],
+    "eslint/max-lines-per-function": [
+      "warn",
+      { "max": 60, "skipBlankLines": true, "skipComments": true }
+    ],
+    "eslint/max-statements": ["warn", { "max": 20 }]
   },
   "overrides": [
     {
@@ -19,6 +28,9 @@
       "plugins": ["vitest"],
       "rules": {
         "typescript/no-explicit-any": "off",
+        "eslint/max-lines-per-function": "off",
+        "eslint/max-statements": "off",
+        "eslint/max-nested-callbacks": "off",
         "vitest/no-focused-tests": "error",
         "vitest/expect-expect": "warn"
       }
