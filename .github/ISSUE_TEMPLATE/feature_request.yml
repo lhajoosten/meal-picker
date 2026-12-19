@@ -1,0 +1,62 @@
+name: Feature request
+description: Suggest an idea or enhancement for Meal Picker
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to suggest a feature!
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What problem does this feature solve? Is your feature request related to a frustration?
+      placeholder: I often find it hard to...
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the feature you would like and how it should work.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe any alternative solutions or features you have considered.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area of the app
+      description: Which part of the app does this feature relate to?
+      options:
+        - Meal selection
+        - Recipes / meals management
+        - Ingredients
+        - UI / UX
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: How important is this feature to you?
+      options:
+        - Nice to have
+        - Would significantly improve my experience
+        - Blocking my use of the app
+    validations:
+      required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues to make sure this feature has not already been requested.
+          required: true
+        - label: I am willing to help implement this feature, if possible.
+          required: false
