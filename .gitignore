@@ -216,8 +216,13 @@ tempCodeRunnerFile.py
 
 # Marimo
 marimo/_static/
+
 marimo/_lsp/
 __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+src/routeTree.gen.ts
+node_modules/
+!AGENTS.md
