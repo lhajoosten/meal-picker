@@ -44,7 +44,7 @@ jobs:
         run: |
           bin/upkeep --version
           mkdir reports
-          for command in scan inventory workflow-pins; do
+          for command in scan pnpm-inventory workflow-pins; do
             status=0
             args=()
             if [[ "$command" == scan ]]; then args=(--format json); fi
