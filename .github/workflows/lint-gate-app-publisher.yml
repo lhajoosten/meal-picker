@@ -12,13 +12,13 @@ permissions:
 
 jobs:
   advisory:
-    uses: lhajoosten/lint-gate/.github/workflows/publish-app-check.yml@08f623156851b64e92a8525f121faab1f9def33c # v0.9.1
+    uses: lhajoosten/lint-gate/.github/workflows/publish-app-check.yml@4ba0814b300e834d2dc3624b2b428783730a8f8a # v0.9.2
     with:
       enabled: true
       publish-conversations: true
       app-id: "5874043"
       source-workflow: source-complexity.yml
-      scanner-workflow: lhajoosten/lint-gate/.github/workflows/source-complexity.yml@08f623156851b64e92a8525f121faab1f9def33c # v0.9.1
+      scanner-workflow: lhajoosten/lint-gate/.github/workflows/source-complexity.yml@4ba0814b300e834d2dc3624b2b428783730a8f8a # v0.9.2
       analysis-job: complexity / complexity
     secrets:
       app-private-key: ${{ secrets.LINT_GATE_PRIVATE_KEY }}
