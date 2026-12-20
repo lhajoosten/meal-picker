@@ -18,53 +18,91 @@ Boundaries are enforced by `.dependency-cruiser.ts`:
 - Cross-feature imports must go through the target feature's `index.ts`
 - UI components must not import from `src/server/` directly
 
-## Shared UI primitives
+## Shared UI components
 
-Use [React Aria Components](https://react-aria.adobe.com/getting-started) through
-`src/components/ui/index.ts`. The library provides accessible behavior and
-composition APIs, while Tailwind CSS v4 supplies local styling. Its default
-component classes and state attributes are styled in `src/components/ui/ui.css`,
-imported into Tailwind's `components` layer by `src/app.css`. The root route
-sets the React Aria locale to match the document language for consistent SSR
-and hydration. React 19 supplies stable IDs without an additional SSR provider.
+Use `src/components/ui/index.ts` for Meal Picker's typed components. React Aria
+Components provides accessible behavior and collection APIs. Tailwind CSS v4
+supplies the warm cream, olive and charcoal theme. Semantic color, typography,
+radius, sizing and shadow tokens are defined in the `@theme` block in
+`src/app.css`. The component styles live in `src/components/ui/ui.css`, imported
+into Tailwind's `components` layer. Use semantic tokens such as `bg-surface`,
+`text-ink`, `text-ink-muted`, `bg-accent`, `rounded-control` and `border-divider`
+for feature composition. Keep visible keyboard focus and the existing disabled,
+pending, selected and invalid states.
 
-- Use the exported primitives with their original React Aria props, including
-  `onPress`, `isDisabled`, `isInvalid`, slots, and collection render functions.
-  Add feature-specific composition within the corresponding vertical slice.
-- Prefer Tailwind utilities for layout and use React Aria state attributes
-  (`data-focus-visible`, `data-hovered`, `data-pressed`, `data-invalid`, and
-  `data-selected`) for interactive styling across keyboard, mouse and touch.
-  Preserve visible keyboard focus and disabled/error states. A custom `className`
-  replaces React Aria's default class, so retain the default class when extending
-  the shared styles (e.g. `className="react-aria-Button w-full"`).
-- Forms use `Form`, `TextField`, `Label`, `Input` or `TextArea`, `Text` with
-  `slot="description"`, and `FieldError`. Provide a visible label and share
-  validation feedback through the field's accessible description. For TanStack
-  Form integration, bind `value`, `onChange` and `onBlur` on `TextField`, and
-  set `isInvalid` from the form's validation state. Use
-  `validationBehavior="aria"` when TanStack Form owns validation, and validate
-  external inputs with Zod at server boundaries. Choose button types explicitly
-  when submitting forms.
-- Compose dialogs with `DialogTrigger`, `Button`, `Modal` and `Dialog`.
-  Give the dialog a `Heading` with `slot="title"` and an explicit close action
-  (e.g. `Button` with `slot="close"`). Keep React Aria's focus containment,
-  Escape dismissal and focus restoration. Use `ModalOverlay` when controlling
-  the backdrop separately.
-- Compose action menus with `MenuTrigger`, `Button`, `Popover`, `Menu` and
-  `MenuItem`. Give icon-only triggers an accessible name and collection items
-  stable IDs; use `onAction` for command selection. Use links for navigation.
-- Use semantic HTML tables for read-only tabular data. For interactive grids,
-  use `Table`, `TableHeader`, `Column`, `TableBody`, `Row` and `Cell`, give the
-  grid an accessible name, and mark the identifying column with `isRowHeader`.
-  Use stable row and column IDs. TanStack Table may own sorting, filtering,
-  pagination and row state, with React Aria handling keyboard navigation and
-  accessible presentation. Wrap wide tables in a horizontally scrollable
-  container, and supply meaningful empty-state content.
+The root route sets the React Aria locale to match the document language for
+consistent SSR and hydration. React 19 supplies stable IDs without an additional
+SSR provider.
 
-See the [React Aria styling guide](https://react-aria.adobe.com/styling) and
-[table documentation](https://react-aria.adobe.com/Table) for detailed composition
-and state APIs. The test-only fixture in `e2e/fixtures/ui.tsx` demonstrates
-forms, dialogs, menus and tables, exercised by Playwright keyboard tests.
+### Component APIs
+
+- **Actions.** `Button` supports `primary`, `secondary`, `quiet` and `danger`
+  variants and `sm`, `md`, `lg` sizes. Use `onPress`, `isDisabled`, `isPending`
+  and an explicit submit type when needed. `IconButton` requires an accessible
+  name and a typed `icon` name. The local `Icon` component uses original SVG
+  paths, inherits `currentColor` and is decorative. Add a visible or accessible
+  text label when an icon conveys meaning.
+- **Navigation.** Use `Link` with TanStack Router's typed `to`, `params` and
+  `search` properties for internal navigation. Use `Anchor` for an ordinary
+  href or the current breadcrumb. Compose `Breadcrumbs` and `Breadcrumb` with
+  links in hierarchy order; React Aria marks the final breadcrumb as current.
+  Use `Tabs`, `TabList`, `Tab` and `TabPanel` with matching tab and panel IDs and
+  a named tab list.
+- **Forms.** `TextInput` and `TextAreaField` compose a visible label, field,
+  optional description and validation feedback. `Form`, `TextField`, `Input`,
+  `TextArea`, `Label`, `Text` and `FieldError` support custom field compositions.
+  For TanStack Form, use `validationBehavior="aria"` on `Form`, bind the field's
+  `value`, `onChange` and `onBlur`, and pass validation state as `isInvalid` and
+  `errorMessage`. Zod still validates external inputs at server boundaries.
+- **Selection.** `Select` and searchable `ComboBox` take objects with stable
+  `id` and `label` values and an optional `isDisabled` flag. The default single
+  mode uses `Key | null`; `selectionMode="multiple"` uses arrays of keys.
+  Both support controlled and default values. Use `defaultItems` on `ComboBox`
+  for local text filtering. Pass `items` and control `inputValue` and
+  `onInputChange` when the caller owns filtering, such as a remote search.
+  Give each field a visible label and represent validation through field props.
+- **Data and layout.** Use CSS `Grid` for responsive layouts with a typed
+  maximum column count and gap. Use semantic HTML tables for read-only data
+  and `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `Cell` for interactive
+  grids. Wrap tables in `TableContainer` to allow horizontal scrolling. Mark
+  the identifying column with `isRowHeader`, name the grid, use stable row and
+  column IDs and supply meaningful empty-state content. TanStack Table may
+  own sorting, filtering, pagination and selection; map its sort state to
+  React Aria's `sortDescriptor` and update it from `onSortChange`.
+- **Overlays.** Compose a titled `Dialog` inside `Modal` and `DialogTrigger`,
+  with an explicit close action. Compose menus with `MenuTrigger`, `Button`,
+  `Popover`, `Menu` and `MenuItem`, using stable item IDs and `onAction` for
+  commands. Keep React Aria's keyboard interaction and focus management.
+
+Composed components preserve their base classes when a consumer supplies a
+`className`, including React Aria state-based class functions. For exported
+lower-level React Aria primitives, a custom `className` replaces the default
+class; retain the `react-aria-ComponentName` class when extending its style.
+Prefer component variants and semantic tokens over introducing individual
+feature-specific visual treatments.
+
+```tsx
+import { Button, Icon, TextInput } from "../components/ui";
+
+<TextInput label="Meal name" name="name" isRequired />
+<Button variant="secondary"><Icon name="plus" /> Add meal</Button>
+```
+
+### Component gallery
+
+Run the isolated, test-only gallery with the following command and open
+`http://localhost:3001/e2e/fixtures/ui.html`.
+
+```bash
+pnpm exec vite --config e2e/fixtures/vite.config.ts --port 3001 --strictPort
+```
+
+The gallery contains all component families, the icon library, a TanStack Form
+with Zod validation, and a sortable TanStack Table. Playwright exercises these
+compositions, and Vitest verifies server rendering and selection types. See the
+[React Aria styling guide](https://react-aria.adobe.com/styling) for the underlying
+component state APIs and the [TanStack Router custom link guide](https://tanstack.com/router/latest/docs/guide/custom-link)
+for typed navigation integration.
 
 ## Testing philosophy
 

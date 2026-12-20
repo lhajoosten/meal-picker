@@ -1,13 +1,64 @@
+.mp-icon {
+  @apply size-5 shrink-0;
+}
+
 .react-aria-Button {
-  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-slate-500 bg-white px-4 py-2 text-sm font-medium text-slate-900;
+  @apply inline-flex min-h-control cursor-pointer items-center justify-center gap-2 rounded-control border border-transparent bg-accent px-4 py-2 text-sm leading-5 font-semibold text-on-accent;
 }
 
 .react-aria-Button[data-hovered] {
-  @apply bg-slate-100;
+  @apply bg-accent-hover;
 }
 
 .react-aria-Button[data-pressed] {
-  @apply bg-slate-200;
+  @apply bg-accent-pressed;
+}
+
+.mp-button-secondary {
+  @apply border-border bg-surface text-ink;
+}
+
+.mp-button-secondary[data-hovered],
+.mp-button-quiet[data-hovered] {
+  @apply bg-surface-muted;
+}
+
+.mp-button-secondary[data-pressed],
+.mp-button-quiet[data-pressed] {
+  @apply bg-accent-soft;
+}
+
+.mp-button-quiet {
+  @apply bg-transparent text-accent;
+}
+
+.mp-button-danger {
+  @apply bg-danger text-on-accent;
+}
+
+.mp-button-danger[data-hovered],
+.mp-button-danger[data-pressed] {
+  @apply bg-danger-hover;
+}
+
+.mp-button-sm {
+  @apply min-h-control-sm px-3 py-1.5 text-xs;
+}
+
+.mp-button-lg {
+  @apply min-h-control-lg px-5 text-base;
+}
+
+.mp-icon-button {
+  @apply size-control shrink-0 p-0;
+}
+
+.mp-icon-button.mp-button-sm {
+  @apply size-control-sm;
+}
+
+.mp-icon-button.mp-button-lg {
+  @apply size-control-lg;
 }
 
 .react-aria-Button[data-disabled],
@@ -15,121 +66,330 @@
   @apply cursor-default opacity-60;
 }
 
-.react-aria-Form {
-  @apply flex flex-col gap-3;
+.react-aria-Button[data-pending] {
+  @apply cursor-progress;
 }
 
-.react-aria-TextField {
-  @apply flex flex-col gap-1;
+.react-aria-Form {
+  @apply flex flex-col gap-4;
+}
+
+.react-aria-TextField,
+.react-aria-Select,
+.react-aria-ComboBox {
+  @apply flex min-w-0 flex-col gap-1.5;
 }
 
 .react-aria-Label {
-  @apply text-sm font-medium text-slate-900;
+  @apply text-sm font-semibold text-ink;
+}
+
+.react-aria-TextField[data-required] .react-aria-Label::after,
+.react-aria-Select[data-required] .react-aria-Label::after,
+.react-aria-ComboBox[data-required] .react-aria-Label::after {
+  @apply text-danger;
+  content: " *" / "";
 }
 
 .react-aria-Input,
 .react-aria-TextArea {
-  @apply min-h-10 w-full rounded-md border border-slate-500 bg-white px-3 py-2 text-slate-900;
+  @apply min-h-control w-full min-w-0 rounded-control border border-border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted;
+}
+
+.react-aria-TextArea {
+  @apply resize-y;
 }
 
 .react-aria-Input[data-invalid],
-.react-aria-TextArea[data-invalid] {
-  @apply border-red-700;
+.react-aria-TextArea[data-invalid],
+.react-aria-Select[data-invalid] .mp-select-trigger,
+.react-aria-ComboBox[data-invalid] .mp-combobox-control {
+  @apply border-danger;
 }
 
 .react-aria-Input[data-disabled],
-.react-aria-TextArea[data-disabled] {
-  @apply bg-slate-100 text-slate-500;
+.react-aria-TextArea[data-disabled],
+.react-aria-ComboBox[data-disabled] .mp-combobox-control {
+  @apply bg-surface-muted text-ink-muted;
 }
 
-.react-aria-Text[slot="description"] {
-  @apply text-sm text-slate-600;
+.react-aria-Text[slot="description"],
+.react-aria-ComboBoxValue {
+  @apply text-sm text-ink-muted;
 }
 
 .react-aria-FieldError {
-  @apply text-sm text-red-700;
+  @apply text-sm font-medium text-danger;
 }
 
-.react-aria-ModalOverlay {
-  @apply fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4;
+.react-aria-Link,
+.mp-link {
+  @apply rounded-sm font-medium text-accent underline decoration-accent/50 underline-offset-3;
 }
 
-.react-aria-Modal {
-  @apply max-h-full w-full max-w-lg overflow-auto rounded-lg border border-slate-300 bg-white shadow-lg;
+.react-aria-Link[data-hovered],
+.mp-link:hover {
+  @apply text-accent-hover decoration-current;
 }
 
-.react-aria-Dialog {
-  @apply space-y-4 p-6 text-slate-900;
+.react-aria-Link[data-current],
+.react-aria-Link[data-disabled],
+.mp-link[aria-current="page"],
+.mp-link[aria-disabled="true"],
+.react-aria-Breadcrumb[data-current] .react-aria-Link,
+.react-aria-Breadcrumb[data-current] .mp-link {
+  @apply text-ink-muted no-underline;
 }
 
-.react-aria-Heading[slot="title"] {
-  @apply text-xl font-semibold;
+.react-aria-Breadcrumbs {
+  @apply flex flex-wrap items-center gap-2 text-sm;
 }
 
-.react-aria-Popover {
-  @apply z-50 max-w-[calc(100vw-2rem)] overflow-auto rounded-md border border-slate-300 bg-white shadow-lg;
+.react-aria-Breadcrumb {
+  @apply inline-flex items-center gap-2;
 }
 
+.mp-breadcrumb-separator {
+  @apply size-4 text-ink-muted;
+}
+
+.react-aria-Tabs {
+  @apply flex min-w-0 gap-4;
+}
+
+.react-aria-Tabs[data-orientation="horizontal"] {
+  @apply flex-col;
+}
+
+.react-aria-Tabs[data-orientation="vertical"] {
+  @apply items-start;
+}
+
+.react-aria-TabList {
+  @apply flex gap-1 rounded-control border border-divider bg-surface-muted p-1;
+}
+
+.react-aria-TabList[data-orientation="horizontal"] {
+  @apply overflow-x-auto;
+}
+
+.react-aria-TabList[data-orientation="vertical"] {
+  @apply flex-col;
+}
+
+.react-aria-Tab {
+  @apply flex min-h-control-sm shrink-0 cursor-default items-center rounded-control px-3 py-2 text-sm font-semibold text-ink-muted;
+}
+
+.react-aria-Tab[data-hovered] {
+  @apply text-ink;
+}
+
+.react-aria-Tab[data-selected] {
+  @apply bg-surface text-accent shadow-xs;
+}
+
+.react-aria-Tab[data-disabled] {
+  @apply opacity-55;
+}
+
+.react-aria-TabPanel {
+  @apply min-w-0 flex-1 rounded-control;
+}
+
+.mp-select-trigger {
+  @apply w-full justify-between px-3 text-left text-base font-normal;
+}
+
+.react-aria-SelectValue {
+  @apply min-w-0 flex-1 whitespace-normal;
+}
+
+.react-aria-SelectValue[data-placeholder] {
+  @apply text-ink-muted;
+}
+
+.mp-combobox-control {
+  @apply flex min-h-control items-center gap-2 rounded-control border border-border bg-surface pl-3 text-ink-muted;
+}
+
+.mp-combobox-control .react-aria-Input {
+  @apply min-h-0 flex-1 border-0 bg-transparent px-0;
+}
+
+.mp-combobox-control .mp-icon-button {
+  @apply size-control-sm mr-1;
+}
+
+.mp-selection-popover {
+  @apply min-w-(--trigger-width);
+}
+
+.react-aria-ListBox,
 .react-aria-Menu {
-  @apply min-w-40 p-1 text-slate-900;
+  @apply min-w-40 p-1.5 text-ink;
 }
 
+.react-aria-ListBox[data-empty] {
+  @apply px-4 py-3 text-sm text-ink-muted;
+}
+
+.react-aria-ListBoxItem,
 .react-aria-MenuItem {
-  @apply cursor-default rounded px-3 py-2 text-sm;
+  @apply flex min-h-control-sm cursor-default items-center justify-between gap-3 rounded-control px-3 py-2 text-sm;
 }
 
+.mp-option-check {
+  @apply invisible text-accent;
+}
+
+.react-aria-ListBoxItem[data-selected] .mp-option-check {
+  @apply visible;
+}
+
+.react-aria-ListBoxItem[data-focused],
+.react-aria-ListBoxItem[data-hovered],
 .react-aria-MenuItem[data-focused],
 .react-aria-MenuItem[data-hovered],
 .react-aria-Row[data-hovered] {
-  @apply bg-slate-100;
+  @apply bg-surface-muted;
 }
 
+.react-aria-ListBoxItem[data-selected],
 .react-aria-MenuItem[data-selected],
 .react-aria-Row[data-selected] {
-  @apply bg-blue-100 font-medium text-blue-950;
+  @apply bg-accent-soft font-medium text-accent;
 }
 
+.react-aria-ListBoxItem[data-disabled],
 .react-aria-MenuItem[data-disabled],
 .react-aria-Row[data-disabled] {
-  @apply text-slate-500;
+  @apply text-ink-muted opacity-65;
+}
+
+.react-aria-ModalOverlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-ink/50 p-4;
+}
+
+.react-aria-Modal {
+  @apply max-h-full w-full max-w-lg overflow-auto rounded-panel border border-divider bg-surface shadow-overlay;
+}
+
+.react-aria-Dialog {
+  @apply space-y-4 p-6 text-ink;
+}
+
+.react-aria-Heading[slot="title"] {
+  @apply font-display text-2xl font-semibold;
+}
+
+.react-aria-Popover {
+  @apply z-50 max-w-[calc(100vw-2rem)] overflow-auto rounded-control border border-divider bg-surface shadow-overlay;
+}
+
+.mp-table-container {
+  @apply overflow-x-auto rounded-panel border border-divider bg-surface;
 }
 
 .react-aria-Table {
-  @apply w-full border-collapse text-left text-sm text-slate-900;
+  @apply w-full border-separate border-spacing-0 bg-surface text-left text-sm text-ink;
 }
 
 .react-aria-TableHeader {
-  @apply bg-slate-100;
+  @apply bg-surface-muted;
 }
 
 .react-aria-Column,
 .react-aria-Cell {
-  @apply border-b border-slate-300 px-3 py-2;
+  @apply border-b border-divider px-4 py-3;
+}
+
+.react-aria-Row:last-child .react-aria-Cell {
+  @apply border-b-0;
 }
 
 .react-aria-Column {
-  @apply font-semibold;
+  @apply font-semibold text-ink;
 }
 
 .react-aria-Column[data-allows-sorting] {
   @apply cursor-pointer;
 }
 
-.react-aria-Column[data-sort-direction="ascending"]::after {
-  content: " ↑" / "";
+.mp-column-content {
+  @apply inline-flex items-center gap-2;
 }
 
-.react-aria-Column[data-sort-direction="descending"]::after {
-  content: " ↓" / "";
+.mp-column-content .mp-icon {
+  @apply size-4 text-ink-muted;
+}
+
+.react-aria-Column[data-sort-direction] .mp-icon {
+  @apply text-accent;
+}
+
+.mp-grid {
+  /* Grow tracks with the container, while honoring the maximum number of columns. */
+  display: grid;
+  gap: var(--mp-grid-gap);
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(
+      min(
+        100%,
+        max(
+          16rem,
+          calc((100% - (var(--mp-grid-columns) - 1) * var(--mp-grid-gap)) / var(--mp-grid-columns))
+        )
+      ),
+      1fr
+    )
+  );
+}
+
+.mp-grid-1 {
+  --mp-grid-columns: 1;
+}
+.mp-grid-2 {
+  --mp-grid-columns: 2;
+}
+.mp-grid-3 {
+  --mp-grid-columns: 3;
+}
+.mp-grid-4 {
+  --mp-grid-columns: 4;
+}
+.mp-grid-gap-sm {
+  --mp-grid-gap: 0.75rem;
+}
+.mp-grid-gap-md {
+  --mp-grid-gap: 1rem;
+}
+.mp-grid-gap-lg {
+  --mp-grid-gap: 1.5rem;
 }
 
 .react-aria-Button[data-focus-visible],
+.react-aria-Link[data-focus-visible],
+.mp-link:focus-visible,
 .react-aria-Input[data-focus-visible],
 .react-aria-TextArea[data-focus-visible],
+.react-aria-Tab[data-focus-visible],
+.react-aria-TabPanel[data-focus-visible],
+.react-aria-ListBoxItem[data-focus-visible],
 .react-aria-MenuItem[data-focus-visible],
 .react-aria-Table[data-focus-visible],
 .react-aria-Column[data-focus-visible],
 .react-aria-Row[data-focus-visible],
 .react-aria-Cell[data-focus-visible] {
-  @apply outline-2 outline-offset-2 outline-blue-700;
+  @apply outline-2 outline-offset-2 outline-focus;
+}
+
+/* The search field shares one border with its icon and trigger. */
+.mp-combobox-control:has(.react-aria-Input[data-focus-visible]) {
+  @apply outline-2 outline-offset-2 outline-focus;
+}
+
+.mp-combobox-control .react-aria-Input[data-focus-visible] {
+  @apply outline-none;
 }

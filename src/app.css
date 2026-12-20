@@ -1,2 +1,34 @@
 @import "tailwindcss";
 @import "./components/ui/ui.css" layer(components);
+
+@theme {
+  --color-canvas: #f7f3e8;
+  --color-surface: #fffdf7;
+  --color-surface-muted: #eee9dc;
+  --color-ink: #292b23;
+  --color-ink-muted: #605e50;
+  --color-border: #8d8878;
+  --color-divider: #ded8c9;
+  --color-accent: #43582c;
+  --color-accent-hover: #354722;
+  --color-accent-pressed: #29381a;
+  --color-accent-soft: #e2e8d5;
+  --color-on-accent: #fffdf7;
+  --color-danger: #a0352a;
+  --color-danger-hover: #852820;
+  --color-danger-soft: #f9e3dd;
+  --color-focus: #547330;
+  --font-display: Georgia, Cambria, "Times New Roman", serif;
+  --radius-control: 0.6rem;
+  --radius-panel: 1rem;
+  --spacing-control-sm: 2.25rem;
+  --spacing-control: 2.75rem;
+  --spacing-control-lg: 3.25rem;
+  --shadow-overlay: 0 12px 36px rgb(41 43 35 / 0.14);
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans;
+  }
+}
