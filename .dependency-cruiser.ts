@@ -46,6 +46,10 @@ const config: IConfiguration = {
     exclude: {
       path: ["^dist/", "^src/routeTree\\.gen\\.ts$"],
     },
+    enhancedResolveOptions: {
+      exportsFields: ["exports"],
+      conditionNames: ["import", "require", "node", "default", "types"],
+    },
   },
 };
 

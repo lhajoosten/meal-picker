@@ -108,6 +108,10 @@ pnpm exec playwright install chromium
 | `pnpm run db:migrate`    | Apply pending SQL migrations to PostgreSQL                |
 | `pnpm run check`         | Run format check, lint, typecheck, deps check, and Vitest |
 
+Lint Gate runs source and architecture analysis in CI using the pinned pnpm
+dependencies. Keep the module boundary rules and resolver options in
+`.dependency-cruiser.ts` and `.lint-gate/policy.json` aligned when changing them.
+
 ## Documentation
 
 - Product & domain docs: [docs/case/README.md](./docs/case/README.md)
