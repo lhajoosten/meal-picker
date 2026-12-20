@@ -84,3 +84,7 @@ pnpm run test:e2e
 ```
 
 Make sure changes stay scoped, formatted with `oxfmt`, and free of lint, type, or dependency-cruiser errors.
+
+Oxlint limits TypeScript files to 300 lines, TSX files to 400 lines, and test
+files to 800 lines, excluding blank lines and comments. Keep modules focused
+and split growing files along responsibility boundaries.

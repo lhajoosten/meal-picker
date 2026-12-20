@@ -1,27 +1,123 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "react", "react-perf", "import", "jsx-a11y"],
+  "plugins": ["typescript", "react", "react-perf", "import", "jsx-a11y", "unicorn", "oxc"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
     "perf": "warn"
   },
   "rules": {
-    "typescript/no-explicit-any": "warn",
-    "typescript/consistent-type-imports": "warn",
-    "import/no-duplicates": "error",
-    "import/no-cycle": "error",
-    "import/no-unassigned-import": ["error", { "allow": ["@tanstack/react-start/server-only"] }],
-    "react/react-in-jsx-scope": "off",
-    "eslint/complexity": ["error", { "max": 10 }],
-    "eslint/max-depth": ["error", { "max": 3 }],
-    "eslint/max-params": ["error", { "max": 4 }],
-    "eslint/max-nested-callbacks": ["error", { "max": 3 }],
+    "curly": "error",
+    "eslint/complexity": [
+      "error",
+      {
+        "max": 10
+      }
+    ],
+    "eslint/max-depth": [
+      "error",
+      {
+        "max": 3
+      }
+    ],
     "eslint/max-lines-per-function": [
       "warn",
-      { "max": 60, "skipBlankLines": true, "skipComments": true }
+      {
+        "max": 60,
+        "skipBlankLines": true,
+        "skipComments": true
+      }
     ],
-    "eslint/max-statements": ["warn", { "max": 20 }]
+    "eslint/max-nested-callbacks": [
+      "error",
+      {
+        "max": 3
+      }
+    ],
+    "eslint/max-params": [
+      "error",
+      {
+        "max": 4
+      }
+    ],
+    "eslint/max-statements": [
+      "warn",
+      {
+        "max": 20
+      }
+    ],
+    "eslint/no-useless-call": "error",
+    "import/no-cycle": "error",
+    "import/no-duplicates": "error",
+    "import/no-unassigned-import": [
+      "error",
+      {
+        "allow": ["@tanstack/react-start/server-only"]
+      }
+    ],
+    "no-fallthrough": "error",
+    "no-useless-return": "error",
+    "oxc/no-accumulating-spread": "error",
+    "prefer-template": "error",
+    "react/jsx-curly-brace-presence": [
+      "error",
+      {
+        "props": "never",
+        "children": "never",
+        "propElementValues": "always"
+      }
+    ],
+    "react/jsx-filename-extension": [
+      "error",
+      {
+        "extensions": [".tsx", ".jsx"]
+      }
+    ],
+    "react/jsx-fragments": "error",
+    "react/jsx-no-constructed-context-values": "error",
+    "react/jsx-no-target-blank": "error",
+    "react/jsx-no-useless-fragment": [
+      "error",
+      {
+        "allowExpressions": true
+      }
+    ],
+    "react/jsx-pascal-case": "error",
+    "react/no-object-type-as-default-prop": "error",
+    "react/no-unescaped-entities": "error",
+    "react/react-in-jsx-scope": "off",
+    "react/require-render-return": "error",
+    "react/rules-of-hooks": "error",
+    "react/self-closing-comp": "error",
+    "typescript/array-type": "error",
+    "typescript/consistent-indexed-object-style": "error",
+    "typescript/consistent-type-assertions": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-import-type-side-effects": "error",
+    "typescript/no-unsafe-function-type": "warn",
+    "typescript/prefer-function-type": "error",
+    "unicorn/consistent-empty-array-spread": "error",
+    "unicorn/error-message": "error",
+    "unicorn/no-array-fill-with-reference-type": "warn",
+    "unicorn/no-array-reverse": "error",
+    "unicorn/no-instanceof-builtins": "error",
+    "unicorn/no-useless-promise-resolve-reject": "error",
+    "unicorn/prefer-array-find": "error",
+    "unicorn/prefer-array-flat-map": "warn",
+    "unicorn/prefer-array-index-of": "error",
+    "unicorn/prefer-at": "error",
+    "unicorn/prefer-date-now": "error",
+    "unicorn/prefer-import-meta-properties": "error",
+    "unicorn/prefer-includes": "error",
+    "unicorn/prefer-math-min-max": "error",
+    "unicorn/prefer-negative-index": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "unicorn/prefer-number-properties": "error",
+    "unicorn/prefer-object-from-entries": "error",
+    "unicorn/prefer-regexp-test": "warn",
+    "unicorn/prefer-ternary": "error",
+    "unicorn/throw-new-error": "error"
   },
   "overrides": [
     {
@@ -34,6 +130,45 @@
         "eslint/max-nested-callbacks": "off",
         "vitest/no-focused-tests": "error",
         "vitest/expect-expect": "warn"
+      }
+    },
+    {
+      "files": ["**/*.ts"],
+      "rules": {
+        "eslint/max-lines": [
+          "error",
+          {
+            "max": 300,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.tsx"],
+      "rules": {
+        "eslint/max-lines": [
+          "error",
+          {
+            "max": 400,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.test.{ts,tsx}", "**/*.spec.{ts,tsx}"],
+      "rules": {
+        "eslint/max-lines": [
+          "error",
+          {
+            "max": 800,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
       }
     }
   ],
