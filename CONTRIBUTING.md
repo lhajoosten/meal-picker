@@ -42,8 +42,11 @@ SSR provider.
   name and a typed icon component, with optional `iconProps`. Named icons live
   individually under `src/components/ui/icon/` and share the `DecorativeIcon`
   base. Each accepts standard SVG props, inherits `currentColor` by default,
-  and stays decorative. Add a visible or accessible text label when an icon
-  conveys meaning.
+  and stays decorative. The outline icons use a 24-unit viewBox, rounded
+  strokes and a default size of 1.25rem. Add a visible or accessible text label
+  when an icon conveys meaning. Add new icon components to the icon barrel and
+  `src/components/ui/stories/icon-library.story-data.ts` so they appear in the
+  catalog.
 - **Navigation.** Use `Link` with TanStack Router's typed `to`, `params` and
   `search` properties for internal navigation. Use `Anchor` for an ordinary
   href or the current breadcrumb. Compose `Breadcrumbs` and `Breadcrumb` with
@@ -107,6 +110,10 @@ from the rendered story. Add typed stories in `src/components/ui/stories/`
 using `preview.meta` and `meta.story`. Keep stories representative of actual
 component behavior, including default, disabled, invalid and selected states
 where applicable.
+
+Open **Foundations / Icons / Library** to browse the 100-icon collection by
+category, search for component names, and adjust size, color and stroke weight
+using Controls. The **Single Icon** story demonstrates the shared SVG API.
 
 Storybook uses its own Vite configuration with the Tailwind plugin. TanStack
 Start and Nitro are unnecessary for isolated component rendering. Router stories
