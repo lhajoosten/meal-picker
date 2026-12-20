@@ -1,7 +1,7 @@
 {
   "name": "meal-picker",
-  "private": true,
   "version": "0.0.0",
+  "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite dev",
@@ -17,7 +17,9 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "deps:check": "depcruise --config .dependency-cruiser.ts src",
-    "check": "oxfmt --check && oxlint && tsc --noEmit && depcruise --config .dependency-cruiser.ts src && vitest run"
+    "check": "oxfmt --check && oxlint && tsc --noEmit && depcruise --config .dependency-cruiser.ts src && vitest run",
+    "storybook": "storybook dev --port 6006 --host localhost",
+    "build-storybook": "storybook build"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
@@ -36,6 +38,9 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -48,6 +53,7 @@
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "rollup-plugin-visualizer": "^7.3.0",
+    "storybook": "^11.0.7",
     "typescript": "^7.1.2",
     "vite": "^8.4.4",
     "vitest": "^5.1.2"

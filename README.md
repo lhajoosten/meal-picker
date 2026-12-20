@@ -5,7 +5,7 @@ Full-stack TypeScript web application for browsing menus, placing meal orders, a
 ## Stack
 
 - **Framework**: TanStack Start + TanStack Router (SSR + Vite)
-- **UI & Styling**: React 19, React Aria Components, Tailwind CSS v4
+- **UI & Styling**: React 19, React Aria Components, Tailwind CSS v4, Storybook
 - **Data & Forms**: TanStack Query, TanStack Form, TanStack Table, Zod
 - **Database**: PostgreSQL, Drizzle ORM, Postgres.js, Drizzle Kit
 - **Testing**: Playwright (E2E, Chromium), Vitest (`happy-dom`) + MSW
@@ -91,22 +91,24 @@ pnpm exec playwright install chromium
 
 ## Scripts
 
-| Command                  | Description                                               |
-| ------------------------ | --------------------------------------------------------- |
-| `pnpm dev`               | Start development server on port 3000                     |
-| `pnpm build`             | Build client and SSR production bundles                   |
-| `pnpm run build:analyze` | Build with Rollup bundle visualizer (`dist/stats.html`)   |
-| `pnpm run typecheck`     | Run `tsc --noEmit`                                        |
-| `pnpm run lint`          | Run `oxlint`                                              |
-| `pnpm run format`        | Format files with `oxfmt`                                 |
-| `pnpm run format:check`  | Check formatting without writing                          |
-| `pnpm run deps:check`    | Check module boundaries with `dependency-cruiser`         |
-| `pnpm test`              | Run Vitest tests once                                     |
-| `pnpm run test:watch`    | Run Vitest in watch mode                                  |
-| `pnpm run test:e2e`      | Run Playwright E2E tests                                  |
-| `pnpm run db:generate`   | Generate SQL migrations from the Drizzle schema           |
-| `pnpm run db:migrate`    | Apply pending SQL migrations to PostgreSQL                |
-| `pnpm run check`         | Run format check, lint, typecheck, deps check, and Vitest |
+| Command                    | Description                                               |
+| -------------------------- | --------------------------------------------------------- |
+| `pnpm dev`                 | Start development server on port 3000                     |
+| `pnpm build`               | Build client and SSR production bundles                   |
+| `pnpm run build:analyze`   | Build with Rollup bundle visualizer (`dist/stats.html`)   |
+| `pnpm run typecheck`       | Run `tsc --noEmit`                                        |
+| `pnpm run lint`            | Run `oxlint`                                              |
+| `pnpm run format`          | Format files with `oxfmt`                                 |
+| `pnpm run format:check`    | Check formatting without writing                          |
+| `pnpm run deps:check`      | Check module boundaries with `dependency-cruiser`         |
+| `pnpm test`                | Run Vitest tests once                                     |
+| `pnpm storybook`           | Start the live component catalog on port 6006             |
+| `pnpm run build-storybook` | Build the static Storybook catalog                        |
+| `pnpm run test:watch`      | Run Vitest in watch mode                                  |
+| `pnpm run test:e2e`        | Run Playwright E2E tests                                  |
+| `pnpm run db:generate`     | Generate SQL migrations from the Drizzle schema           |
+| `pnpm run db:migrate`      | Apply pending SQL migrations to PostgreSQL                |
+| `pnpm run check`           | Run format check, lint, typecheck, deps check, and Vitest |
 
 Lint Gate runs source and architecture analysis in CI using the pinned pnpm
 dependencies. Keep the module boundary rules and resolver options in
