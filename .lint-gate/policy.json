@@ -12,9 +12,15 @@
   "finally_exit": true,
   "empty_handler": true,
   "architecture": {
-    "roots": ["src/router.tsx"],
+    "roots": ["src"],
     "rules": {
       "forbidden": [
+        {
+          "name": "no-circular",
+          "severity": "error",
+          "from": {},
+          "to": { "circular": true }
+        },
         {
           "name": "no-cross-feature-internals",
           "severity": "error",
@@ -31,6 +37,16 @@
           "to": { "path": "^src/server/" }
         }
       ]
+    },
+    "options": {
+      "doNotFollow": { "path": "node_modules" },
+      "tsPreCompilationDeps": true,
+      "tsConfig": { "fileName": "tsconfig.json" },
+      "exclude": { "path": ["^dist/", "^src/routeTree\\.gen\\.ts$"] },
+      "enhancedResolveOptions": {
+        "exportsFields": ["exports"],
+        "conditionNames": ["import", "require", "node", "default", "types"]
+      }
     }
   },
   "severities": {
