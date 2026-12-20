@@ -11,6 +11,7 @@
     "typescript/consistent-type-imports": "warn",
     "import/no-duplicates": "error",
     "import/no-cycle": "error",
+    "import/no-unassigned-import": ["error", { "allow": ["@tanstack/react-start/server-only"] }],
     "react/react-in-jsx-scope": "off",
     "eslint/complexity": ["error", { "max": 10 }],
     "eslint/max-depth": ["error", { "max": 3 }],
