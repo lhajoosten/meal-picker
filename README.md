@@ -5,7 +5,7 @@ Full-stack TypeScript web application for browsing menus, placing meal orders, a
 ## Stack
 
 - **Framework**: TanStack Start + TanStack Router (SSR + Vite)
-- **UI & Styling**: React 19, Tailwind CSS v4
+- **UI & Styling**: React 19, React Aria Components, Tailwind CSS v4
 - **Data & Forms**: TanStack Query, TanStack Form, TanStack Table, Zod
 - **Database**: PostgreSQL, Drizzle ORM, Postgres.js, Drizzle Kit
 - **Testing**: Playwright (E2E, Chromium), Vitest (`happy-dom`) + MSW
