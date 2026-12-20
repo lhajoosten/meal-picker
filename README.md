@@ -45,8 +45,8 @@ Compose app profile, use `http://localhost:8080` instead.
 ## Docker
 
 Start PostgreSQL for local development with `docker compose up -d db`. The
-database uses a named volume and local-only credentials (`meal_picker` /
-`meal_picker`).
+database uses a named volume and local-only credentials (`mealpickeradmin` /
+`mealpickeradminpassword`).
 
 To run the production build in containers, including the Nginx reverse proxy,
 use:

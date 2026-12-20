@@ -1,15 +1,12 @@
-FROM node:22-alpine AS base
-ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+FROM node:26-alpine AS build
 WORKDIR /app
-RUN corepack enable && corepack prepare pnpm@12.30.1 --activate
-
-FROM base AS build
+RUN npm install --global --allow-scripts=pnpm pnpm@12.30.1
 COPY package.json pnpm-lock.yaml ./
 RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm run build
 
-FROM base AS app
+FROM node:26-alpine AS app
 ENV NODE_ENV=production
 ENV HOST=0.0.0.0
 ENV PORT=3000
