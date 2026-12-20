@@ -1,0 +1,135 @@
+.react-aria-Button {
+  @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-md border border-slate-500 bg-white px-4 py-2 text-sm font-medium text-slate-900;
+}
+
+.react-aria-Button[data-hovered] {
+  @apply bg-slate-100;
+}
+
+.react-aria-Button[data-pressed] {
+  @apply bg-slate-200;
+}
+
+.react-aria-Button[data-disabled],
+.react-aria-Button[data-pending] {
+  @apply cursor-default opacity-60;
+}
+
+.react-aria-Form {
+  @apply flex flex-col gap-3;
+}
+
+.react-aria-TextField {
+  @apply flex flex-col gap-1;
+}
+
+.react-aria-Label {
+  @apply text-sm font-medium text-slate-900;
+}
+
+.react-aria-Input,
+.react-aria-TextArea {
+  @apply min-h-10 w-full rounded-md border border-slate-500 bg-white px-3 py-2 text-slate-900;
+}
+
+.react-aria-Input[data-invalid],
+.react-aria-TextArea[data-invalid] {
+  @apply border-red-700;
+}
+
+.react-aria-Input[data-disabled],
+.react-aria-TextArea[data-disabled] {
+  @apply bg-slate-100 text-slate-500;
+}
+
+.react-aria-Text[slot="description"] {
+  @apply text-sm text-slate-600;
+}
+
+.react-aria-FieldError {
+  @apply text-sm text-red-700;
+}
+
+.react-aria-ModalOverlay {
+  @apply fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4;
+}
+
+.react-aria-Modal {
+  @apply max-h-full w-full max-w-lg overflow-auto rounded-lg border border-slate-300 bg-white shadow-lg;
+}
+
+.react-aria-Dialog {
+  @apply space-y-4 p-6 text-slate-900;
+}
+
+.react-aria-Heading[slot="title"] {
+  @apply text-xl font-semibold;
+}
+
+.react-aria-Popover {
+  @apply z-50 max-w-[calc(100vw-2rem)] overflow-auto rounded-md border border-slate-300 bg-white shadow-lg;
+}
+
+.react-aria-Menu {
+  @apply min-w-40 p-1 text-slate-900;
+}
+
+.react-aria-MenuItem {
+  @apply cursor-default rounded px-3 py-2 text-sm;
+}
+
+.react-aria-MenuItem[data-focused],
+.react-aria-MenuItem[data-hovered],
+.react-aria-Row[data-hovered] {
+  @apply bg-slate-100;
+}
+
+.react-aria-MenuItem[data-selected],
+.react-aria-Row[data-selected] {
+  @apply bg-blue-100 font-medium text-blue-950;
+}
+
+.react-aria-MenuItem[data-disabled],
+.react-aria-Row[data-disabled] {
+  @apply text-slate-500;
+}
+
+.react-aria-Table {
+  @apply w-full border-collapse text-left text-sm text-slate-900;
+}
+
+.react-aria-TableHeader {
+  @apply bg-slate-100;
+}
+
+.react-aria-Column,
+.react-aria-Cell {
+  @apply border-b border-slate-300 px-3 py-2;
+}
+
+.react-aria-Column {
+  @apply font-semibold;
+}
+
+.react-aria-Column[data-allows-sorting] {
+  @apply cursor-pointer;
+}
+
+.react-aria-Column[data-sort-direction="ascending"]::after {
+  content: " ↑" / "";
+}
+
+.react-aria-Column[data-sort-direction="descending"]::after {
+  content: " ↓" / "";
+}
+
+.react-aria-Button[data-focus-visible],
+.react-aria-Input[data-focus-visible],
+.react-aria-TextArea[data-focus-visible],
+.react-aria-MenuItem[data-focus-visible],
+.react-aria-Table[data-focus-visible],
+.react-aria-Column[data-focus-visible],
+.react-aria-Row[data-focus-visible],
+.react-aria-Cell[data-focus-visible] {
+  @apply outline-2 outline-offset-2 outline-blue-700;
+}

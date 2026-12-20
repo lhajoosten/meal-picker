@@ -17,9 +17,16 @@ export default defineConfig({
       use: { ...devices["Desktop Chrome"] },
     },
   ],
-  webServer: {
-    command: "pnpm dev",
-    url: "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
-  },
+  webServer: [
+    {
+      command: "pnpm dev",
+      url: "http://localhost:3000",
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: "pnpm exec vite --config e2e/fixtures/vite.config.ts --port 3001 --strictPort",
+      url: "http://localhost:3001/e2e/fixtures/ui.html",
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
 });

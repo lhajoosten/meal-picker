@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { I18nProvider } from "react-aria-components/I18nProvider";
 import { HeadContent, Outlet, Scripts, createRootRoute } from "@tanstack/react-router";
 import appCss from "../app.css?url";
 
@@ -17,7 +18,9 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <RootDocument>
-      <Outlet />
+      <I18nProvider locale="en">
+        <Outlet />
+      </I18nProvider>
     </RootDocument>
   );
 }
