@@ -7,6 +7,7 @@ const meta = preview.meta({
   title: "Overlays/Dialog",
   component: Modal,
   args: { isDismissable: false },
+  argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg"] } },
   render: (args) => (
     <DialogTrigger>
       <Button variant="secondary">Open meal details</Button>
@@ -26,3 +27,6 @@ const meta = preview.meta({
 
 export const Default = meta.story({});
 export const Dismissible = meta.story({ args: { isDismissable: true } });
+
+export const Small = meta.story({ args: { size: "sm" } });
+export const Large = meta.story({ args: { size: "lg" } });

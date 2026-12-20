@@ -13,6 +13,7 @@ import { FieldError, type FieldErrorProps } from "react-aria-components/FieldErr
 import { Label, type LabelProps } from "react-aria-components/Label";
 import { Text, type TextProps } from "react-aria-components/Text";
 import { classes, styledClass } from "./classes";
+import { fieldStyles, type FieldAppearanceProps } from "./field.styles";
 
 export { FieldError, Label, Text, type FieldErrorProps, type LabelProps, type TextProps };
 
@@ -23,11 +24,19 @@ export function Form({ className, ...props }: FormProps) {
   return <AriaForm {...props} className={classes("react-aria-Form", className)} />;
 }
 
-export interface TextFieldProps extends AriaTextFieldProps {
+export interface TextFieldProps extends AriaTextFieldProps, FieldAppearanceProps {
   ref?: Ref<HTMLDivElement>;
 }
-export function TextField({ className, ...props }: TextFieldProps) {
-  return <AriaTextField {...props} className={styledClass("react-aria-TextField", className)} />;
+export function TextField({ className, controlSize, variant, ...props }: TextFieldProps) {
+  return (
+    <AriaTextField
+      {...props}
+      className={styledClass(
+        classes("react-aria-TextField", fieldStyles({ controlSize, variant })),
+        className,
+      )}
+    />
+  );
 }
 
 export interface InputProps extends AriaInputProps {

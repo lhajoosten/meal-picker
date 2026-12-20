@@ -13,7 +13,7 @@ export default definePreview({
       storySort: {
         order: [
           "Foundations",
-          ["Theme", "Icons"],
+          ["Meal Picker", "Theme", "Icons"],
           "Actions",
           "Forms",
           "Navigation",

@@ -12,7 +12,11 @@ const meta = preview.meta({
   title: "Data/Table",
   component: Table,
   args: { "aria-label": "Meals", selectionMode: "single" },
-  argTypes: { selectionMode: { control: "inline-radio", options: ["none", "single", "multiple"] } },
+  argTypes: {
+    selectionMode: { control: "inline-radio", options: ["none", "single", "multiple"] },
+    density: { control: "inline-radio", options: ["comfortable", "compact"] },
+    variant: { control: "inline-radio", options: ["standard", "striped"] },
+  },
   render: (args) => (
     <TableContainer>
       <Table {...args}>
@@ -39,3 +43,5 @@ export const Sortable = meta.story({
   parameters: { controls: { disable: true } },
   render: () => <TableExample />,
 });
+
+export const CompactStriped = meta.story({ args: { density: "compact", variant: "striped" } });

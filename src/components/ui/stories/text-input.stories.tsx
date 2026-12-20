@@ -14,6 +14,8 @@ const meta = preview.meta({
     onBlur: fn(),
   },
   argTypes: {
+    controlSize: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    variant: { control: "inline-radio", options: ["outline", "filled"] },
     label: { control: "text" },
     isRequired: { control: "boolean" },
     isInvalid: { control: "boolean" },
@@ -40,3 +42,6 @@ export const Invalid = meta.story({
 });
 export const Disabled = meta.story({ args: { isDisabled: true, defaultValue: "Garden soup" } });
 export const ReadOnly = meta.story({ args: { isReadOnly: true, defaultValue: "Garden soup" } });
+
+export const Compact = meta.story({ args: { controlSize: "sm" } });
+export const FilledSurface = meta.story({ args: { controlSize: "lg", variant: "filled" } });

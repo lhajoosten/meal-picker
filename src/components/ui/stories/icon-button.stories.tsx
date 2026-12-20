@@ -21,8 +21,12 @@ const meta = preview.meta({
     "aria-label": { control: "text" },
     isDisabled: { control: "boolean" },
     isPending: { control: "boolean" },
-    variant: { control: "inline-radio", options: ["primary", "secondary", "quiet", "danger"] },
+    variant: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "soft", "quiet", "danger", "danger-quiet"],
+    },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    shape: { control: "inline-radio", options: ["square", "circle"] },
   },
 });
 
@@ -43,3 +47,5 @@ export const CustomSvg = meta.story({
     iconProps: { width: 24, height: 24, strokeWidth: 2 },
   },
 });
+
+export const Circular = meta.story({ args: { shape: "circle", variant: "soft" } });

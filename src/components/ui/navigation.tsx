@@ -22,6 +22,7 @@ import {
   type TabProps as AriaTabProps,
   type TabPanelProps as AriaTabPanelProps,
 } from "react-aria-components/Tabs";
+import { tv, type VariantProps } from "tailwind-variants/lite";
 import { classes, styledClass } from "./classes";
 import { ChevronRightIcon } from "./icon/chevron-right";
 
@@ -97,11 +98,28 @@ export function Tabs({ className, ...props }: TabsProps) {
   return <AriaTabs {...props} className={styledClass("react-aria-Tabs", className)} />;
 }
 
+const tabListStyles = tv({
+  base: "react-aria-TabList",
+  variants: {
+    variant: { segmented: "", underline: "mp-tabs-underline" },
+    density: { comfortable: "", compact: "mp-tabs-compact" },
+  },
+  defaultVariants: { variant: "segmented", density: "comfortable" },
+});
+type TabListVariants = VariantProps<typeof tabListStyles>;
+
 export interface TabListProps<T> extends AriaTabListProps<T> {
+  variant?: NonNullable<TabListVariants["variant"]>;
+  density?: NonNullable<TabListVariants["density"]>;
   ref?: Ref<HTMLDivElement>;
 }
-export function TabList<T>({ className, ...props }: TabListProps<T>) {
-  return <AriaTabList {...props} className={styledClass("react-aria-TabList", className)} />;
+export function TabList<T>({ className, variant, density, ...props }: TabListProps<T>) {
+  return (
+    <AriaTabList
+      {...props}
+      className={styledClass(tabListStyles({ variant, density }), className)}
+    />
+  );
 }
 
 export interface TabProps extends AriaTabProps {

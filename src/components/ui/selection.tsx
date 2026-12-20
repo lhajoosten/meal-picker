@@ -17,7 +17,8 @@ import { CheckIcon } from "./icon/check";
 import { ChevronDownIcon } from "./icon/chevron-down";
 import { SearchIcon } from "./icon/search";
 import { FieldFeedback, Input, Label, type FieldContent } from "./form";
-import { styledClass } from "./classes";
+import { classes, styledClass } from "./classes";
+import { fieldStyles, type FieldAppearanceProps } from "./field.styles";
 
 export type SelectionMode = "single" | "multiple";
 export interface SelectOption {
@@ -53,7 +54,7 @@ function OptionList<T extends SelectOption>({
 }
 
 export interface SelectProps<T extends SelectOption, M extends SelectionMode = "single">
-  extends Omit<AriaSelectProps<T, M>, "children">, FieldContent {
+  extends Omit<AriaSelectProps<T, M>, "children">, FieldContent, FieldAppearanceProps {
   items: Iterable<T>;
   emptyMessage?: string;
   ref?: Ref<HTMLDivElement>;
@@ -67,12 +68,20 @@ export function Select<T extends SelectOption, M extends SelectionMode = "single
   items,
   emptyMessage,
   className,
+  controlSize,
+  variant,
   ...props
 }: SelectProps<T, M>) {
   return (
-    <AriaSelect<T, M> {...props} className={styledClass("react-aria-Select", className)}>
+    <AriaSelect<T, M>
+      {...props}
+      className={styledClass(
+        classes("react-aria-Select", fieldStyles({ controlSize, variant })),
+        className,
+      )}
+    >
       <Label>{label}</Label>
-      <Button variant="secondary" className="mp-select-trigger">
+      <Button variant="secondary" size={controlSize} className="mp-select-trigger">
         <SelectValue />
         <ChevronDownIcon />
       </Button>
@@ -85,7 +94,7 @@ export function Select<T extends SelectOption, M extends SelectionMode = "single
 }
 
 export interface ComboBoxProps<T extends SelectOption, M extends SelectionMode = "single">
-  extends Omit<AriaComboBoxProps<T, M>, "children">, FieldContent {
+  extends Omit<AriaComboBoxProps<T, M>, "children">, FieldContent, FieldAppearanceProps {
   placeholder?: string;
   emptyMessage?: string;
   ref?: Ref<HTMLDivElement>;
@@ -100,13 +109,18 @@ export function ComboBox<T extends SelectOption, M extends SelectionMode = "sing
   emptyMessage,
   allowsEmptyCollection = true,
   className,
+  controlSize,
+  variant,
   ...props
 }: ComboBoxProps<T, M>) {
   return (
     <AriaComboBox<T, M>
       {...props}
       allowsEmptyCollection={allowsEmptyCollection}
-      className={styledClass("react-aria-ComboBox", className)}
+      className={styledClass(
+        classes("react-aria-ComboBox", fieldStyles({ controlSize, variant })),
+        className,
+      )}
     >
       <Label>{label}</Label>
       <div className="mp-combobox-control">

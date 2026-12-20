@@ -18,8 +18,12 @@ const meta = preview.meta({
     children: { control: "text" },
     isDisabled: { control: "boolean" },
     isPending: { control: "boolean" },
-    variant: { control: "inline-radio", options: ["primary", "secondary", "quiet", "danger"] },
+    variant: {
+      control: "inline-radio",
+      options: ["primary", "secondary", "soft", "quiet", "danger", "danger-quiet"],
+    },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    fullWidth: { control: "boolean" },
   },
 });
 
@@ -38,4 +42,12 @@ export const WithIcon = meta.story({
       <PlusIcon /> Add meal
     </Button>
   ),
+});
+
+export const Soft = meta.story({ args: { variant: "soft", children: "View ingredients" } });
+export const DangerQuiet = meta.story({
+  args: { variant: "danger-quiet", children: "Remove meal" },
+});
+export const FullWidth = meta.story({
+  args: { fullWidth: true, size: "lg", children: "Review order" },
 });

@@ -20,6 +20,8 @@ const meta = preview.meta({
     onInputChange: fn(),
   },
   argTypes: {
+    controlSize: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    variant: { control: "inline-radio", options: ["outline", "filled"] },
     label: { control: "text" },
     isRequired: { control: "boolean" },
     isInvalid: { control: "boolean" },
@@ -57,3 +59,6 @@ export const Invalid = meta.story({
   args: { isRequired: true, isInvalid: true, errorMessage: "Select a meal." },
 });
 export const Disabled = meta.story({ args: { isDisabled: true } });
+
+export const Compact = meta.story({ args: { controlSize: "sm" } });
+export const FilledSurface = meta.story({ args: { controlSize: "lg", variant: "filled" } });
