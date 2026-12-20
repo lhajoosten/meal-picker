@@ -90,21 +90,36 @@ import { Button, PlusIcon, TextInput } from "../components/ui";
 <Button variant="secondary"><PlusIcon /> Add meal</Button>
 ```
 
-### Component gallery
+### Storybook component catalog
 
-Run the isolated, test-only gallery with the following command and open
-`http://localhost:3001/e2e/fixtures/ui.html`.
+Run Storybook for live UI development and open
+[http://localhost:6006](http://localhost:6006).
 
 ```bash
-pnpm exec vite --config e2e/fixtures/vite.config.ts --port 3001 --strictPort
+pnpm storybook
 ```
 
-The gallery contains all component families, the icon library, a TanStack Form
-with Zod validation, and a sortable TanStack Table. Playwright exercises these
-compositions, and Vitest verifies server rendering and selection types. See the
-[React Aria styling guide](https://react-aria.adobe.com/styling) for the underlying
-component state APIs and the [TanStack Router custom link guide](https://tanstack.com/router/latest/docs/guide/custom-link)
-for typed navigation integration.
+The catalog renders the actual Meal Picker components with the application
+Tailwind theme and React Aria locale. Use the sidebar to explore component
+families, variants and interaction states. Controls allow you to change props,
+the Docs pages show API information, and the Accessibility panel reports issues
+from the rendered story. Add typed stories in `src/components/ui/stories/`
+using `preview.meta` and `meta.story`. Keep stories representative of actual
+component behavior, including default, disabled, invalid and selected states
+where applicable.
+
+Storybook uses its own Vite configuration with the Tailwind plugin. TanStack
+Start and Nitro are unnecessary for isolated component rendering. Router stories
+use in-memory navigation, and the form and table stories reuse the representative
+TanStack Form/Zod and TanStack Table examples exercised by Playwright.
+
+Build the static catalog with `pnpm run build-storybook`. It writes to the
+ignored `storybook-static/` directory.
+
+The existing test-only gallery is served by Playwright for browser coverage.
+Vitest verifies server rendering and selection types. See the [React Aria styling guide](https://react-aria.adobe.com/styling)
+and the [TanStack Router custom link guide](https://tanstack.com/router/latest/docs/guide/custom-link)
+for the underlying component APIs.
 
 ## Testing philosophy
 

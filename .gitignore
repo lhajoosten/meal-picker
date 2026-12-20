@@ -227,3 +227,6 @@ __marimo__/
 # src/routeTree.gen.ts
 node_modules/
 !AGENTS.md
+
+# Storybook static build output
+storybook-static/
