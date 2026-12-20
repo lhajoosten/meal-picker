@@ -3,7 +3,7 @@
 }
 
 .react-aria-Button {
-  @apply inline-flex min-h-control cursor-pointer items-center justify-center gap-2 rounded-control border border-transparent bg-accent px-4 py-2 text-sm leading-5 font-semibold text-on-accent;
+  @apply inline-flex min-h-control cursor-pointer items-center justify-center gap-2 rounded-control border border-transparent bg-accent px-4 py-2 text-sm leading-5 font-semibold text-on-accent transition-colors motion-reduce:transition-none;
 }
 
 .react-aria-Button[data-hovered] {
@@ -32,6 +32,30 @@
   @apply bg-transparent text-accent;
 }
 
+.mp-button-soft {
+  @apply bg-accent-soft text-accent;
+}
+
+.mp-button-soft[data-hovered] {
+  @apply bg-accent-soft-hover;
+}
+
+.mp-button-soft[data-pressed] {
+  @apply bg-accent-soft-pressed;
+}
+
+.mp-button-danger-quiet {
+  @apply bg-transparent text-danger;
+}
+
+.mp-button-danger-quiet[data-hovered] {
+  @apply bg-danger-soft;
+}
+
+.mp-button-danger-quiet[data-pressed] {
+  @apply bg-danger-soft-hover;
+}
+
 .mp-button-danger {
   @apply bg-danger text-on-accent;
 }
@@ -49,6 +73,10 @@
   @apply min-h-control-lg px-5 text-base;
 }
 
+.mp-button-full-width {
+  @apply w-full;
+}
+
 .mp-icon-button {
   @apply size-control shrink-0 p-0;
 }
@@ -59,6 +87,10 @@
 
 .mp-icon-button.mp-button-lg {
   @apply size-control-lg;
+}
+
+.mp-icon-button-circle {
+  @apply rounded-full;
 }
 
 .react-aria-Button[data-disabled],
@@ -93,7 +125,43 @@
 
 .react-aria-Input,
 .react-aria-TextArea {
-  @apply min-h-control w-full min-w-0 rounded-control border border-border bg-surface px-3 py-2 text-base text-ink placeholder:text-ink-muted;
+  @apply w-full min-w-0 rounded-control border border-border bg-surface text-ink transition-colors placeholder:text-ink-muted motion-reduce:transition-none;
+  min-height: var(--mp-field-height, var(--spacing-control));
+  padding: var(--mp-field-padding-y, 0.5rem) var(--mp-field-padding-x, 0.75rem);
+  font-size: var(--mp-field-font-size, 1rem);
+}
+
+.mp-field-sm {
+  --mp-field-height: var(--spacing-control-sm);
+  --mp-field-padding-x: 0.625rem;
+  --mp-field-padding-y: 0.375rem;
+  --mp-field-font-size: 0.875rem;
+}
+
+.mp-field-lg {
+  --mp-field-height: var(--spacing-control-lg);
+  --mp-field-padding-x: 1rem;
+  --mp-field-padding-y: 0.75rem;
+}
+
+.mp-field-filled .react-aria-Input,
+.mp-field-filled .react-aria-TextArea,
+.mp-field-filled .mp-select-trigger,
+.mp-field-filled .mp-combobox-control {
+  @apply bg-surface-muted;
+}
+
+.mp-field-filled .mp-select-trigger[data-hovered] {
+  @apply bg-accent-soft;
+}
+
+.mp-field-filled .mp-select-trigger[data-pressed] {
+  @apply bg-accent-soft-hover;
+}
+
+.react-aria-Input[data-hovered],
+.react-aria-TextArea[data-hovered] {
+  @apply border-ink-muted;
 }
 
 .react-aria-TextArea {
@@ -109,6 +177,7 @@
 
 .react-aria-Input[data-disabled],
 .react-aria-TextArea[data-disabled],
+.react-aria-Select[data-disabled] .mp-select-trigger,
 .react-aria-ComboBox[data-disabled] .mp-combobox-control {
   @apply bg-surface-muted text-ink-muted;
 }
@@ -193,16 +262,52 @@
   @apply opacity-55;
 }
 
+.mp-tabs-underline {
+  @apply gap-2 rounded-none border-0 bg-transparent p-0;
+}
+
+.mp-tabs-underline[data-orientation="horizontal"] {
+  @apply border-b border-divider;
+}
+
+.mp-tabs-underline[data-orientation="vertical"] {
+  @apply border-r border-divider;
+}
+
+.mp-tabs-underline .react-aria-Tab {
+  @apply rounded-none border-b-2 border-transparent;
+}
+
+.mp-tabs-underline[data-orientation="vertical"] .react-aria-Tab {
+  @apply border-r-2 border-b-0;
+}
+
+.mp-tabs-underline .react-aria-Tab[data-selected] {
+  @apply border-accent bg-transparent shadow-none;
+}
+
+.mp-tabs-compact .react-aria-Tab {
+  @apply min-h-8 px-2.5 py-1 text-xs;
+}
+
 .react-aria-TabPanel {
   @apply min-w-0 flex-1 rounded-control;
 }
 
 .mp-select-trigger {
-  @apply w-full justify-between px-3 text-left text-base font-normal;
+  @apply w-full justify-between text-left font-normal;
+  padding-inline: var(--mp-field-padding-x, 0.75rem);
+  padding-block: var(--mp-field-padding-y, 0.5rem);
+  font-size: var(--mp-field-font-size, 1rem);
 }
 
 .react-aria-SelectValue {
   @apply min-w-0 flex-1 whitespace-normal;
+}
+
+/* SelectValue renders the selected option's children, including its list checkmark. */
+.react-aria-SelectValue .mp-option-check {
+  @apply hidden;
 }
 
 .react-aria-SelectValue[data-placeholder] {
@@ -210,15 +315,29 @@
 }
 
 .mp-combobox-control {
-  @apply flex min-h-control items-center gap-2 rounded-control border border-border bg-surface pl-3 text-ink-muted;
+  @apply flex items-center gap-2 rounded-control border border-border bg-surface text-ink-muted;
+  min-height: var(--mp-field-height, var(--spacing-control));
+  padding-inline-start: var(--mp-field-padding-x, 0.75rem);
 }
 
 .mp-combobox-control .react-aria-Input {
   @apply min-h-0 flex-1 border-0 bg-transparent px-0;
 }
 
-.mp-combobox-control .mp-icon-button {
-  @apply size-control-sm mr-1;
+.mp-combobox-control .mp-button-full-width {
+  @apply w-full;
+}
+
+.mp-icon-button {
+  @apply mr-1 size-control-sm min-h-0;
+}
+
+.mp-field-sm .mp-combobox-control .mp-icon-button {
+  @apply size-7;
+}
+
+.mp-field-lg .mp-combobox-control .mp-icon-button {
+  @apply size-control;
 }
 
 .mp-selection-popover {
@@ -261,6 +380,15 @@
   @apply bg-accent-soft font-medium text-accent;
 }
 
+.mp-menu-item-danger:not([data-disabled]) {
+  @apply text-danger;
+}
+
+.mp-menu-item-danger[data-hovered],
+.mp-menu-item-danger[data-focused] {
+  @apply bg-danger-soft;
+}
+
 .react-aria-ListBoxItem[data-disabled],
 .react-aria-MenuItem[data-disabled],
 .react-aria-Row[data-disabled] {
@@ -273,6 +401,14 @@
 
 .react-aria-Modal {
   @apply max-h-full w-full max-w-lg overflow-auto rounded-panel border border-divider bg-surface shadow-overlay;
+}
+
+.mp-modal-sm {
+  @apply max-w-sm;
+}
+
+.mp-modal-lg {
+  @apply max-w-2xl;
 }
 
 .react-aria-Dialog {
@@ -306,6 +442,15 @@
 
 .react-aria-Row:last-child .react-aria-Cell {
   @apply border-b-0;
+}
+
+.mp-table-compact .react-aria-Column,
+.mp-table-compact .react-aria-Cell {
+  @apply px-3 py-2;
+}
+
+.mp-table-striped .react-aria-Row:nth-child(even):not([data-hovered], [data-selected]) {
+  @apply bg-canvas;
 }
 
 .react-aria-Column {
@@ -383,6 +528,10 @@
 .react-aria-Row[data-focus-visible],
 .react-aria-Cell[data-focus-visible] {
   @apply outline-2 outline-offset-2 outline-focus;
+}
+
+.react-aria-Tab[data-focus-visible] {
+  @apply -outline-offset-2;
 }
 
 /* The search field shares one border with its icon and trigger. */

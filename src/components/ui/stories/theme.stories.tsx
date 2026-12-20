@@ -43,5 +43,26 @@ function Palette() {
   );
 }
 
+function Typography() {
+  return (
+    <div className="max-w-3xl space-y-6 rounded-panel border border-divider bg-surface p-6 sm:p-8">
+      <div className="space-y-2 border-b border-divider pb-5">
+        <p className="text-sm font-semibold text-accent">Display / Georgia</p>
+        <p className="font-display text-5xl leading-tight tracking-tight">
+          Fresh from the kitchen.
+        </p>
+        <p className="font-display text-2xl">Today&apos;s menu</p>
+      </div>
+      <div className="space-y-2">
+        <p className="text-sm font-semibold text-accent">Body / system sans</p>
+        <p className="text-base">Seasonal meals, ready when you are.</p>
+        <p className="text-sm text-ink-muted">Collection is available between 16:00 and 19:00.</p>
+      </div>
+    </div>
+  );
+}
+
 const meta = preview.meta({ title: "Foundations/Theme", component: Palette });
 export const Colors = meta.story({});
+
+export const Type = meta.story({ render: () => <Typography /> });

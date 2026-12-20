@@ -14,6 +14,8 @@ const meta = preview.meta({
   component: Select<SelectOption, SelectionMode>,
   args: { label: "Meal", items: mealOptions, placeholder: "Choose a meal", onChange: fn() },
   argTypes: {
+    controlSize: { control: "inline-radio", options: ["sm", "md", "lg"] },
+    variant: { control: "inline-radio", options: ["outline", "filled"] },
     label: { control: "text" },
     isRequired: { control: "boolean" },
     isInvalid: { control: "boolean" },
@@ -49,3 +51,6 @@ export const Invalid = meta.story({
 });
 export const Disabled = meta.story({ args: { isDisabled: true } });
 export const Empty = meta.story({ args: { items: [] } });
+
+export const Compact = meta.story({ args: { controlSize: "sm" } });
+export const FilledSurface = meta.story({ args: { controlSize: "lg", variant: "filled" } });

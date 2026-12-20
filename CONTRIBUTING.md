@@ -25,7 +25,11 @@ Components provides accessible behavior and collection APIs. Tailwind CSS v4
 supplies the warm cream, olive and charcoal theme. Semantic color, typography,
 radius, sizing and shadow tokens are defined in the `@theme` block in
 `src/app.css`. The component styles live in `src/components/ui/ui.css`, imported
-into Tailwind's `components` layer. Use semantic tokens such as `bg-surface`,
+into Tailwind's `components` layer. Tailwind Variants recipes colocated with
+components define their typed visual variants and defaults. Use the lightweight
+entry point and layer-aware semantic classes so caller-supplied Tailwind
+utilities retain their normal precedence. Keep React Aria's data attributes as
+the source of interaction and accessibility states. Use semantic tokens such as `bg-surface`,
 `text-ink`, `text-ink-muted`, `bg-accent`, `rounded-control` and `border-divider`
 for feature composition. Keep visible keyboard focus and the existing disabled,
 pending, selected and invalid states.
@@ -37,7 +41,10 @@ SSR provider.
 ### Component APIs
 
 - **Actions.** `Button` supports `primary`, `secondary`, `quiet` and `danger`
-  variants and `sm`, `md`, `lg` sizes. Use `onPress`, `isDisabled`, `isPending`
+  variants plus `soft` for low-emphasis actions and `danger-quiet` for contextual
+  destructive actions. Sizes are `sm`, `md`, `lg`; use `fullWidth` for prominent
+  actions in narrow panels. `IconButton` also supports `shape="circle"` for
+  stepper-like controls. Use `onPress`, `isDisabled`, `isPending`
   and an explicit submit type when needed. `IconButton` requires an accessible
   name and a typed icon component, with optional `iconProps`. Named icons live
   individually under `src/components/ui/icon/` and share the `DecorativeIcon`
@@ -52,9 +59,13 @@ SSR provider.
   href or the current breadcrumb. Compose `Breadcrumbs` and `Breadcrumb` with
   links in hierarchy order; React Aria marks the final breadcrumb as current.
   Use `Tabs`, `TabList`, `Tab` and `TabPanel` with matching tab and panel IDs and
-  a named tab list.
+  a named tab list. `TabList` supports `segmented` and `underline` variants,
+  with `comfortable` and `compact` densities.
 - **Forms.** `TextInput` and `TextAreaField` compose a visible label, field,
-  optional description and validation feedback. `Form`, `TextField`, `Input`,
+  optional description and validation feedback. Text fields, selects and
+  combo boxes share `controlSize` (`sm`, `md`, `lg`) and `variant` (`outline`,
+  `filled`) options. Prefer the default or large size for customer input and
+  compact size for dense operational forms. `Form`, `TextField`, `Input`,
   `TextArea`, `Label`, `Text` and `FieldError` support custom field compositions.
   For TanStack Form, use `validationBehavior="aria"` on `Form`, bind the field's
   `value`, `onChange` and `onBlur`, and pass validation state as `isInvalid` and
@@ -71,11 +82,13 @@ SSR provider.
   and `Table`, `TableHeader`, `Column`, `TableBody`, `Row`, `Cell` for interactive
   grids. Wrap tables in `TableContainer` to allow horizontal scrolling. Mark
   the identifying column with `isRowHeader`, name the grid, use stable row and
-  column IDs and supply meaningful empty-state content. TanStack Table may
+  column IDs and supply meaningful empty-state content. Use `density="compact"`
+  and `variant="striped"` for dense, readable production tables. TanStack Table may
   own sorting, filtering, pagination and selection; map its sort state to
   React Aria's `sortDescriptor` and update it from `onSortChange`.
 - **Overlays.** Compose a titled `Dialog` inside `Modal` and `DialogTrigger`,
-  with an explicit close action. Compose menus with `MenuTrigger`, `Button`,
+  with an explicit close action. `Modal` supports `sm`, `md`, `lg` sizes and
+  `MenuItem variant="danger"` identifies destructive commands. Compose menus with `MenuTrigger`, `Button`,
   `Popover`, `Menu` and `MenuItem`, using stable item IDs and `onAction` for
   commands. Keep React Aria's keyboard interaction and focus management.
 
@@ -106,7 +119,8 @@ The catalog renders the actual Meal Picker components with the application
 Tailwind theme and React Aria locale. Use the sidebar to explore component
 families, variants and interaction states. Controls allow you to change props,
 the Docs pages show API information, and the Accessibility panel reports issues
-from the rendered story. Add typed stories in `src/components/ui/stories/`
+from the rendered story. Explore the Meal Picker foundation stories for
+customer ordering and kitchen planning compositions. Add typed stories in `src/components/ui/stories/`
 using `preview.meta` and `meta.story`. Keep stories representative of actual
 component behavior, including default, disabled, invalid and selected states
 where applicable.

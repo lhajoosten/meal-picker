@@ -31,6 +31,7 @@ test("dialog traps focus and restores it on Escape", async ({ page }) => {
   await page.keyboard.press("Enter");
   const dialog = page.getByRole("dialog", { name: "Meal details" });
   await expect(dialog).toBeVisible();
+  await expect(dialog.locator("..")).toHaveCSS("max-width", "384px");
   const close = dialog.getByRole("button", { name: "Close" });
   await page.keyboard.press("Tab");
   await expect(close).toBeFocused();
@@ -139,7 +140,9 @@ test("tabs and typed breadcrumb links support navigation", async ({ page }) => {
     "aria-selected",
     "true",
   );
-  await expect(page.getByRole("tabpanel")).toHaveText("Meals scheduled for the week.");
+  await expect(page.getByRole("tabpanel", { name: "This week" })).toHaveText(
+    "Meals scheduled for the week.",
+  );
   const current = page.getByRole("link", { name: "Components" });
   await expect(current).toHaveAttribute("aria-current", "page");
   await expect(current).toHaveAttribute("aria-disabled", "true");
@@ -191,4 +194,52 @@ test("component grids adapt to narrow layouts and icon-only buttons have names",
     "data-pending",
     "true",
   );
+});
+
+test("core appearance variants preserve keyboard and selection behavior", async ({ page }) => {
+  const variants = page.getByTestId("core-variants");
+  const compact = variants.getByRole("textbox", { name: "Compact name" });
+  const large = variants.getByRole("textbox", { name: "Large name" });
+  await expect(compact).toHaveCSS("height", "36px");
+  await expect(compact).toHaveCSS("background-color", "rgb(238, 233, 220)");
+  await expect(large).toHaveCSS("height", "52px");
+  const button = variants.getByRole("button", { name: "Review menu" });
+  await expect(button).toHaveCSS("height", "52px");
+  await expect(button).toHaveCSS("background-color", "rgb(226, 232, 213)");
+  const roundButton = variants.getByRole("button", { name: "Add portion" });
+  expect(
+    await roundButton.evaluate((element) =>
+      Number.parseFloat(getComputedStyle(element).borderTopLeftRadius),
+    ),
+  ).toBeGreaterThanOrEqual(22);
+});
+
+test("selection field variants preserve selection behavior", async ({ page }) => {
+  const variants = page.getByTestId("core-variants");
+  const choice = variants.getByRole("button", { name: /Compact choice/ });
+  await expect(choice).toHaveCSS("min-height", "36px");
+  await choice.click();
+  await page.getByRole("option", { name: "Soup" }).click();
+  await expect(choice).toContainText("Soup");
+  await expect(choice).toHaveCSS("height", "36px");
+  const search = variants.getByRole("combobox", { name: "Large search" });
+  await search.fill("Soup");
+  await page.getByRole("option", { name: "Soup" }).click();
+  await expect(search).toHaveValue("Soup");
+});
+
+test("compact striped tables and underline tabs preserve selection styling", async ({ page }) => {
+  const variants = page.getByTestId("core-variants");
+  const prep = variants.getByRole("tab", { name: "Prep" });
+  const pack = variants.getByRole("tab", { name: "Pack" });
+  await prep.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(pack).toHaveAttribute("aria-selected", "true");
+  await expect(pack).toHaveCSS("border-bottom-color", "rgb(67, 88, 44)");
+  const row = variants.getByRole("row", { name: "Pasta" });
+  await expect(row).toHaveCSS("background-color", "rgb(247, 243, 232)");
+  await expect(row.getByRole("rowheader")).toHaveCSS("padding-top", "8px");
+  await row.click();
+  await expect(row).toHaveAttribute("aria-selected", "true");
+  await expect(row).toHaveCSS("background-color", "rgb(226, 232, 213)");
 });

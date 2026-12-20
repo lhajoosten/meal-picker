@@ -18,7 +18,7 @@ const meta = preview.meta({
           <MenuItem id="edit">
             Edit meal <EditIcon />
           </MenuItem>
-          <MenuItem id="archive">
+          <MenuItem id="archive" variant="danger">
             Archive meal <TrashIcon />
           </MenuItem>
           <MenuItem id="publish" isDisabled>

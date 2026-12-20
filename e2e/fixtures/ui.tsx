@@ -14,6 +14,15 @@ import {
   Breadcrumb,
   Breadcrumbs,
   Button,
+  Cell,
+  Column,
+  ComboBox,
+  Row,
+  Select,
+  Table,
+  TableBody,
+  TableHeader,
+  TextInput,
   Dialog,
   DialogTrigger,
   Grid,
@@ -58,7 +67,7 @@ function DialogExample() {
   return (
     <DialogTrigger>
       <Button variant="secondary">Open dialog</Button>
-      <Modal>
+      <Modal size="sm">
         <Dialog>
           <Heading slot="title">Meal details</Heading>
           <p>Review the serving information before publishing a meal.</p>
@@ -82,7 +91,7 @@ function MenuExample() {
             <MenuItem id="edit">
               Edit <EditIcon />
             </MenuItem>
-            <MenuItem id="archive">
+            <MenuItem id="archive" variant="danger">
               Archive <TrashIcon />
             </MenuItem>
           </Menu>
@@ -189,6 +198,51 @@ function IconExamples() {
   );
 }
 
+const variantOptions = [{ id: "soup", label: "Soup" }];
+
+function VariantExamples() {
+  return (
+    <div className="space-y-4" data-testid="core-variants">
+      <Button fullWidth variant="soft" size="lg">
+        Review menu
+      </Button>
+      <IconButton shape="circle" icon={PlusIcon} aria-label="Add portion" variant="soft" />
+      <Grid columns={2}>
+        <TextInput label="Compact name" controlSize="sm" variant="filled" />
+        <TextInput label="Large name" controlSize="lg" />
+        <Select label="Compact choice" items={variantOptions} controlSize="sm" variant="filled" />
+        <ComboBox label="Large search" defaultItems={variantOptions} controlSize="lg" />
+      </Grid>
+      <Tabs>
+        <TabList variant="underline" density="compact" aria-label="Production views">
+          <Tab id="prep">Prep</Tab>
+          <Tab id="pack">Pack</Tab>
+        </TabList>
+        <TabPanel id="prep">Prepare meals.</TabPanel>
+        <TabPanel id="pack">Pack meals.</TabPanel>
+      </Tabs>
+      <Table
+        aria-label="Compact production"
+        density="compact"
+        variant="striped"
+        selectionMode="single"
+      >
+        <TableHeader>
+          <Column isRowHeader>Meal</Column>
+        </TableHeader>
+        <TableBody>
+          <Row id="soup">
+            <Cell>Soup</Cell>
+          </Row>
+          <Row id="pasta">
+            <Cell>Pasta</Cell>
+          </Row>
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
 function Gallery() {
   return (
     <main className="mx-auto max-w-6xl space-y-6 p-4 sm:p-8">
@@ -232,6 +286,9 @@ function Gallery() {
       </Panel>
       <Panel title="Table">
         <TableExample />
+      </Panel>
+      <Panel title="Core variants">
+        <VariantExamples />
       </Panel>
       <Panel title="Icons">
         <IconExamples />

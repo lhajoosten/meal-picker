@@ -5,8 +5,10 @@ export {
   type IconButtonProps,
   type ButtonVariant,
   type ButtonSize,
+  type IconButtonShape,
 } from "./button";
 export * from "./icon";
+export type { ControlSize, FieldVariant, FieldAppearanceProps } from "./field.styles";
 export {
   Form,
   TextField,
@@ -78,13 +80,12 @@ export {
   type DialogTriggerProps,
 } from "react-aria-components/Dialog";
 export { Heading, type HeadingProps } from "react-aria-components/Heading";
-export { Modal, ModalOverlay, type ModalOverlayProps } from "react-aria-components/Modal";
+export { Modal, MenuItem, type ModalProps, type MenuItemProps } from "./overlays";
+export { ModalOverlay, type ModalOverlayProps } from "react-aria-components/Modal";
 export { Popover, type PopoverProps } from "react-aria-components/Popover";
 export {
   Menu,
-  MenuItem,
   MenuTrigger,
   type MenuProps,
-  type MenuItemProps,
   type MenuTriggerProps,
 } from "react-aria-components/Menu";
