@@ -7,6 +7,7 @@ Full-stack TypeScript web application for browsing menus, placing meal orders, a
 - **Framework**: TanStack Start + TanStack Router (SSR + Vite)
 - **UI & Styling**: React 19, Tailwind CSS v4
 - **Data & Forms**: TanStack Query, TanStack Form, TanStack Table, Zod
+- **Database**: PostgreSQL, Drizzle ORM, Postgres.js, Drizzle Kit
 - **Testing**: Playwright (E2E, Chromium), Vitest (`happy-dom`) + MSW
 - **Quality**: Oxlint, Oxfmt, TypeScript (`tsc --noEmit`), dependency-cruiser
 
@@ -48,6 +49,26 @@ Start PostgreSQL for local development with `docker compose up -d db`. The
 database uses a named volume and local-only credentials (`mealpickeradmin` /
 `mealpickeradminpassword`).
 
+For host-based development, copy `.env.example` to `.env` if you have not
+created it yet. The example uses the local Docker connection URL:
+
+```dotenv
+DATABASE_URL=postgres://mealpickeradmin:mealpickeradminpassword@localhost:5432/meal_picker
+```
+
+Generate SQL migrations after changing `src/server/db/schema.ts`, then apply
+pending migrations to the running database:
+
+```bash
+pnpm run db:generate
+pnpm run db:migrate
+```
+
+Commit the generated SQL and migration metadata in `drizzle/` together with
+schema changes. Migration commands load `.env` when present, and explicitly
+set environment variables take precedence. The Docker app profile provides
+its own database URL inside the container.
+
 To run the production build in containers, including the Nginx reverse proxy,
 use:
 
@@ -83,6 +104,8 @@ pnpm exec playwright install chromium
 | `pnpm test`              | Run Vitest tests once                                     |
 | `pnpm run test:watch`    | Run Vitest in watch mode                                  |
 | `pnpm run test:e2e`      | Run Playwright E2E tests                                  |
+| `pnpm run db:generate`   | Generate SQL migrations from the Drizzle schema           |
+| `pnpm run db:migrate`    | Apply pending SQL migrations to PostgreSQL                |
 | `pnpm run check`         | Run format check, lint, typecheck, deps check, and Vitest |
 
 ## Documentation
