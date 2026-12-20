@@ -267,6 +267,31 @@ function ProductionStats() {
   );
 }
 
+function KitchenHeader() {
+  return (
+    <header className="flex flex-wrap items-end justify-between gap-4 border-b border-divider pb-5">
+      <div className="space-y-2">
+        <p className="text-sm font-semibold text-accent">Monday, 21 December</p>
+        <h1 className="font-display text-4xl font-medium tracking-tight">Kitchen planning</h1>
+      </div>
+      <DialogTrigger>
+        <Button variant="secondary">
+          <PlusIcon /> Add meal
+        </Button>
+        <Modal>
+          <Dialog>
+            <Heading slot="title">New meal</Heading>
+            <TextInput label="Meal name" />
+            <Button slot="close" variant="secondary">
+              Close
+            </Button>
+          </Dialog>
+        </Modal>
+      </DialogTrigger>
+    </header>
+  );
+}
+
 function KitchenPlanning() {
   const [query, setQuery] = useState("");
   const items = useMemo(
@@ -275,26 +300,7 @@ function KitchenPlanning() {
   );
   return (
     <main className="mx-auto max-w-5xl space-y-6 p-3 sm:p-8">
-      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-divider pb-5">
-        <div className="space-y-2">
-          <p className="text-sm font-semibold text-accent">Monday, 21 December</p>
-          <h1 className="font-display text-4xl font-medium tracking-tight">Kitchen planning</h1>
-        </div>
-        <DialogTrigger>
-          <Button variant="secondary">
-            <PlusIcon /> Add meal
-          </Button>
-          <Modal>
-            <Dialog>
-              <Heading slot="title">New meal</Heading>
-              <TextInput label="Meal name" />
-              <Button slot="close" variant="secondary">
-                Close
-              </Button>
-            </Dialog>
-          </Modal>
-        </DialogTrigger>
-      </header>
+      <KitchenHeader />
       <ProductionStats />
       <section className="space-y-4">
         <Tabs defaultSelectedKey="production">
