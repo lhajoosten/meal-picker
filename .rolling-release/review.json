@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "producer": "1319b2c6e9e7fc74cd2d63184635aef99546ddc7",
+  "publishImage": false,
+  "repository": "lhajoosten/meal-picker",
+  "branch": "main",
+  "baseline": "09f19042c0f63e8ab32f424d7076b66a8314e4f6",
+  "source": "f42e85202fa74a0597608e5ae476a35871e2c22a",
+  "previousVersion": null,
+  "changes": [
+    {
+      "number": 13,
+      "title": "chore(workflows): add personal workflows for rolling-release, lint-gate & upkeep",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 14,
+      "title": "feat(docker): add compose of application and services with docker and nginx",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 15,
+      "title": "feat(db): configure PostgreSQL and Drizzle migrations",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 16,
+      "title": "feat(ui): establish React Aria component primitives",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 18,
+      "title": "feat(ui): build meal picker design system",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 20,
+      "title": "ci(lint-gate): enable package-aware architecture scans",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 21,
+      "title": "chore(lint): expand Oxlint rule coverage",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 22,
+      "title": "chore(package): add string version to package.json",
+      "author": "lhajoosten",
+      "requiredAction": null
+    }
+  ],
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "7e4e3938ef71e7cfd270f21566376f6853beaf62c6caaffd0fe6a9c2bf0c4ab9"
+    },
+    {
+      "path": "package.json",
+      "sha256": "59a065b61abcd601b82d1c62b1e6ecaa8366671d2974e2336a5c1a7676479d52"
+    }
+  ]
+}
