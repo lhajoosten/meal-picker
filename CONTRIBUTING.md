@@ -39,9 +39,11 @@ SSR provider.
 - **Actions.** `Button` supports `primary`, `secondary`, `quiet` and `danger`
   variants and `sm`, `md`, `lg` sizes. Use `onPress`, `isDisabled`, `isPending`
   and an explicit submit type when needed. `IconButton` requires an accessible
-  name and a typed `icon` name. The local `Icon` component uses original SVG
-  paths, inherits `currentColor` and is decorative. Add a visible or accessible
-  text label when an icon conveys meaning.
+  name and a typed icon component, with optional `iconProps`. Named icons live
+  individually under `src/components/ui/icon/` and share the `DecorativeIcon`
+  base. Each accepts standard SVG props, inherits `currentColor` by default,
+  and stays decorative. Add a visible or accessible text label when an icon
+  conveys meaning.
 - **Navigation.** Use `Link` with TanStack Router's typed `to`, `params` and
   `search` properties for internal navigation. Use `Anchor` for an ordinary
   href or the current breadcrumb. Compose `Breadcrumbs` and `Breadcrumb` with
@@ -82,10 +84,10 @@ Prefer component variants and semantic tokens over introducing individual
 feature-specific visual treatments.
 
 ```tsx
-import { Button, Icon, TextInput } from "../components/ui";
+import { Button, PlusIcon, TextInput } from "../components/ui";
 
 <TextInput label="Meal name" name="name" isRequired />
-<Button variant="secondary"><Icon name="plus" /> Add meal</Button>
+<Button variant="secondary"><PlusIcon /> Add meal</Button>
 ```
 
 ### Component gallery

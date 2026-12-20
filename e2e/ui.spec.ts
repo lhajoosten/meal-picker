@@ -179,7 +179,13 @@ test("component grids adapt to narrow layouts and icon-only buttons have names",
     () => document.documentElement.scrollWidth <= document.documentElement.clientWidth,
   );
   expect(viewportFits).toBe(true);
-  await expect(page.getByRole("button", { name: "More actions" })).toBeVisible();
+  const more = page.getByRole("button", { name: "More actions" });
+  await expect(more).toBeVisible();
+  const icon = more.locator("svg");
+  await expect(icon).toHaveCSS("width", "24px");
+  await expect(icon).toHaveCSS("height", "24px");
+  await expect(icon).toHaveAttribute("stroke-width", "2");
+  await expect(icon).toHaveAttribute("aria-hidden", "true");
   await expect(page.getByRole("button", { name: "Disabled", exact: true })).toBeDisabled();
   await expect(page.getByRole("button", { name: "Saving", exact: true })).toHaveAttribute(
     "data-pending",

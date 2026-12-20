@@ -18,7 +18,24 @@ import {
   DialogTrigger,
   Grid,
   Heading,
-  Icon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowUpIcon,
+  ArrowDownIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  CheckIcon,
+  CloseIcon,
+  PlusIcon,
+  MinusIcon,
+  SearchIcon,
+  EditIcon,
+  TrashIcon,
+  MoreIcon,
+  SortIcon,
+  MealIcon,
+  CalendarIcon,
+  FilterIcon,
   IconButton,
   Link,
   Menu,
@@ -31,7 +48,7 @@ import {
   TabPanel,
   Tabs,
   type Key,
-  type IconName,
+  type IconComponent,
 } from "../../src/components/ui";
 import { FormExample, TanStackFormExample } from "./ui-forms";
 import { ComboBoxExamples, SelectExamples } from "./ui-selection";
@@ -58,15 +75,15 @@ function MenuExample() {
     <div className="flex flex-wrap items-center gap-3">
       <MenuTrigger>
         <Button variant="secondary">
-          Actions <Icon name="chevron-down" />
+          Actions <ChevronDownIcon />
         </Button>
         <Popover>
           <Menu onAction={setAction}>
             <MenuItem id="edit">
-              Edit <Icon name="edit" />
+              Edit <EditIcon />
             </MenuItem>
             <MenuItem id="archive">
-              Archive <Icon name="trash" />
+              Archive <TrashIcon />
             </MenuItem>
           </Menu>
         </Popover>
@@ -76,17 +93,24 @@ function MenuExample() {
   );
 }
 
+const moreIconProps = { width: 24, height: 24, strokeWidth: 2 };
+
 function ActionsExample() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
         <Button>
-          <Icon name="plus" /> Add meal
+          <PlusIcon /> Add meal
         </Button>
         <Button variant="secondary">Preview</Button>
         <Button variant="quiet">Cancel</Button>
         <Button variant="danger">Remove</Button>
-        <IconButton icon="more" aria-label="More actions" variant="secondary" />
+        <IconButton
+          icon={MoreIcon}
+          iconProps={moreIconProps}
+          aria-label="More actions"
+          variant="secondary"
+        />
       </div>
       <div className="flex flex-wrap items-center gap-2">
         <Button size="sm">Small</Button>
@@ -128,36 +152,36 @@ function Panel({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const iconNames: IconName[] = [
-  "arrow-left",
-  "arrow-right",
-  "arrow-up",
-  "arrow-down",
-  "chevron-down",
-  "chevron-right",
-  "check",
-  "close",
-  "plus",
-  "minus",
-  "search",
-  "edit",
-  "trash",
-  "more",
-  "sort",
-  "meal",
-  "calendar",
-  "filter",
+const icons: { name: string; icon: IconComponent }[] = [
+  { name: "arrow-left", icon: ArrowLeftIcon },
+  { name: "arrow-right", icon: ArrowRightIcon },
+  { name: "arrow-up", icon: ArrowUpIcon },
+  { name: "arrow-down", icon: ArrowDownIcon },
+  { name: "chevron-down", icon: ChevronDownIcon },
+  { name: "chevron-right", icon: ChevronRightIcon },
+  { name: "check", icon: CheckIcon },
+  { name: "close", icon: CloseIcon },
+  { name: "plus", icon: PlusIcon },
+  { name: "minus", icon: MinusIcon },
+  { name: "search", icon: SearchIcon },
+  { name: "edit", icon: EditIcon },
+  { name: "trash", icon: TrashIcon },
+  { name: "more", icon: MoreIcon },
+  { name: "sort", icon: SortIcon },
+  { name: "meal", icon: MealIcon },
+  { name: "calendar", icon: CalendarIcon },
+  { name: "filter", icon: FilterIcon },
 ];
 
 function IconExamples() {
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-      {iconNames.map((name) => (
+      {icons.map(({ name, icon: Icon }) => (
         <li
           key={name}
           className="flex items-center gap-2 rounded-control border border-divider px-3 py-2 text-sm text-ink-muted"
         >
-          <Icon name={name} className="text-accent" />
+          <Icon className="text-accent" />
           <span>{name}</span>
         </li>
       ))}
@@ -171,7 +195,7 @@ function Gallery() {
       <header className="space-y-3 border-b border-divider pb-6">
         <div className="flex items-center gap-3 text-accent">
           <span className="grid size-11 place-items-center rounded-control bg-accent-soft">
-            <Icon name="meal" className="size-7" />
+            <MealIcon className="size-7" />
           </span>
           <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
             Meal Picker components

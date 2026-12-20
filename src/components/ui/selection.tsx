@@ -13,7 +13,9 @@ import { ListBox, ListBoxItem, type Key } from "react-aria-components/ListBox";
 import { Popover } from "react-aria-components/Popover";
 import { useCallback } from "react";
 import { Button, IconButton } from "./button";
-import { Icon } from "./icon";
+import { CheckIcon } from "./icon/check";
+import { ChevronDownIcon } from "./icon/chevron-down";
+import { SearchIcon } from "./icon/search";
 import { FieldFeedback, Input, Label, type FieldContent } from "./form";
 import { styledClass } from "./classes";
 
@@ -33,7 +35,7 @@ function renderOption<T extends SelectOption>(item: T) {
   return (
     <ListBoxItem id={item.id} textValue={item.label} isDisabled={item.isDisabled}>
       <span>{item.label}</span>
-      <Icon name="check" className="mp-option-check" />
+      <CheckIcon className="mp-option-check" />
     </ListBoxItem>
   );
 }
@@ -72,7 +74,7 @@ export function Select<T extends SelectOption, M extends SelectionMode = "single
       <Label>{label}</Label>
       <Button variant="secondary" className="mp-select-trigger">
         <SelectValue />
-        <Icon name="chevron-down" />
+        <ChevronDownIcon />
       </Button>
       <FieldFeedback description={description} errorMessage={errorMessage} />
       <Popover className="react-aria-Popover mp-selection-popover">
@@ -108,9 +110,9 @@ export function ComboBox<T extends SelectOption, M extends SelectionMode = "sing
     >
       <Label>{label}</Label>
       <div className="mp-combobox-control">
-        <Icon name="search" />
+        <SearchIcon />
         <Input placeholder={placeholder} />
-        <IconButton icon="chevron-down" aria-label="Show options" />
+        <IconButton icon={ChevronDownIcon} aria-label="Show options" />
       </div>
       {props.selectionMode === "multiple" && <ComboBoxValue placeholder="No options selected" />}
       <FieldFeedback description={description} errorMessage={errorMessage} />

@@ -4,7 +4,7 @@ import {
 } from "react-aria-components/Button";
 import type { Ref } from "react";
 import { classes, styledClass } from "./classes";
-import { Icon, type IconName } from "./icon";
+import type { IconComponent, IconProps } from "./icon";
 
 export type ButtonVariant = "primary" | "secondary" | "quiet" | "danger";
 export type ButtonSize = "sm" | "md" | "lg";
@@ -28,14 +28,21 @@ export function Button({ variant = "primary", size = "md", className, ...props }
 }
 
 export interface IconButtonProps extends Omit<ButtonProps, "children" | "aria-label"> {
-  icon: IconName;
+  icon: IconComponent;
+  iconProps?: IconProps;
   "aria-label": string;
 }
 
-export function IconButton({ icon, className, variant = "quiet", ...props }: IconButtonProps) {
+export function IconButton({
+  icon: Icon,
+  iconProps,
+  className,
+  variant = "quiet",
+  ...props
+}: IconButtonProps) {
   return (
     <Button {...props} variant={variant} className={styledClass("mp-icon-button", className)}>
-      <Icon name={icon} />
+      <Icon {...iconProps} />
     </Button>
   );
 }

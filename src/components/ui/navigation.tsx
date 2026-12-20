@@ -23,7 +23,7 @@ import {
   type TabPanelProps as AriaTabPanelProps,
 } from "react-aria-components/Tabs";
 import { classes, styledClass } from "./classes";
-import { Icon } from "./icon";
+import { ChevronRightIcon } from "./icon/chevron-right";
 
 export interface AnchorProps extends AriaLinkProps {
   ref?: Ref<HTMLAnchorElement>;
@@ -83,7 +83,7 @@ export function Breadcrumb({ children, className, ...props }: BreadcrumbProps) {
       {(state) => (
         <>
           {typeof children === "function" ? children(state) : children}
-          {!state.isCurrent && <Icon name="chevron-right" className="mp-breadcrumb-separator" />}
+          {!state.isCurrent && <ChevronRightIcon className="mp-breadcrumb-separator" />}
         </>
       )}
     </AriaBreadcrumb>

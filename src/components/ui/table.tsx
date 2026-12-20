@@ -6,7 +6,9 @@ import {
   type TableProps as AriaTableProps,
 } from "react-aria-components/Table";
 import { classes, styledClass } from "./classes";
-import { Icon } from "./icon";
+import { ArrowDownIcon } from "./icon/arrow-down";
+import { ArrowUpIcon } from "./icon/arrow-up";
+import { SortIcon } from "./icon/sort";
 
 export {
   Cell,
@@ -39,22 +41,20 @@ export interface ColumnProps extends AriaColumnProps {
 export function Column({ children, className, ...props }: ColumnProps) {
   return (
     <AriaColumn {...props} className={styledClass("react-aria-Column", className)}>
-      {(state) => (
-        <span className="mp-column-content">
-          {typeof children === "function" ? children(state) : children}
-          {state.allowsSorting && (
-            <Icon
-              name={
-                state.sortDirection === "ascending"
-                  ? "arrow-up"
-                  : state.sortDirection === "descending"
-                    ? "arrow-down"
-                    : "sort"
-              }
-            />
-          )}
-        </span>
-      )}
+      {(state) => {
+        const SortIndicator =
+          state.sortDirection === "ascending"
+            ? ArrowUpIcon
+            : state.sortDirection === "descending"
+              ? ArrowDownIcon
+              : SortIcon;
+        return (
+          <span className="mp-column-content">
+            {typeof children === "function" ? children(state) : children}
+            {state.allowsSorting && <SortIndicator />}
+          </span>
+        );
+      }}
     </AriaColumn>
   );
 }

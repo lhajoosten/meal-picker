@@ -1,5 +1,5 @@
 .mp-icon {
-  @apply size-5 shrink-0;
+  @apply shrink-0;
 }
 
 .react-aria-Button {

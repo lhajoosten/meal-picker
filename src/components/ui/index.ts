@@ -6,7 +6,7 @@ export {
   type ButtonVariant,
   type ButtonSize,
 } from "./button";
-export { Icon, type IconName, type IconProps } from "./icon";
+export * from "./icon";
 export {
   Form,
   TextField,

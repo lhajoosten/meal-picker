@@ -7,6 +7,8 @@ import {
   ComboBox,
   Select,
   IconButton,
+  CloseIcon,
+  PlusIcon,
   TextInput,
   type Key,
   type SelectOption,
@@ -72,7 +74,7 @@ test("composed fields and selections retain their initial values during SSR", ()
         selectionMode="multiple"
         defaultValue={selectedOptions}
       />
-      <IconButton icon="close" aria-label="Close meal" />
+      <IconButton icon={CloseIcon} aria-label="Close meal" />
     </I18nProvider>,
   );
   expect(html).toContain('value="Soup"');
@@ -95,4 +97,24 @@ test("selection modes expose distinct controlled value types", () => {
   expectTypeOf<ComboBoxProps<SelectOption, "multiple">["onChange"]>().toEqualTypeOf<
     ((value: Key[]) => void) | undefined
   >();
+});
+
+test("individual decorative icons preserve shared defaults and forward SVG props", () => {
+  const html = renderToString(
+    <PlusIcon
+      width={32}
+      height={28}
+      strokeWidth={2}
+      className="custom-icon"
+      data-testid="custom"
+    />,
+  );
+  expect(html).toContain('width="32"');
+  expect(html).toContain('height="28"');
+  expect(html).toContain('stroke-width="2"');
+  expect(html).toContain('class="mp-icon custom-icon"');
+  expect(html).toContain('data-testid="custom"');
+  expect(html).toContain('aria-hidden="true"');
+  expect(html).toContain('focusable="false"');
+  expect(html).toContain('viewBox="0 0 24 24"');
 });
