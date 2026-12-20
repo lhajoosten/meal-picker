@@ -39,7 +39,28 @@ pnpm install
 pnpm dev
 ```
 
-The app runs at `http://localhost:3000`.
+The local development server runs at `http://localhost:3000`. For the Docker
+Compose app profile, use `http://localhost:8080` instead.
+
+## Docker
+
+Start PostgreSQL for local development with `docker compose up -d db`. The
+database uses a named volume and local-only credentials (`meal_picker` /
+`meal_picker`).
+
+To run the production build in containers, including the Nginx reverse proxy,
+use:
+
+```bash
+docker compose --profile app up --build
+```
+
+Open `http://localhost:8080`. The app profile starts PostgreSQL, the
+server-rendered TanStack Start app, and Nginx. Nginx serves the built assets
+with long-lived caching and proxies page requests to the app. In this setup,
+TLS is expected to terminate at a trusted ingress; configure TLS and HSTS at
+that ingress or mount certificates and add a TLS server block when terminating
+TLS directly in Nginx. The database credentials are for local development only.
 
 For Playwright E2E tests, install Chromium once:
 
