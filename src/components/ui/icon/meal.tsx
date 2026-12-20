@@ -3,7 +3,8 @@ import { DecorativeIcon, type IconProps } from "./decorative-icon";
 export function MealIcon(props: IconProps) {
   return (
     <DecorativeIcon {...props}>
-      <path d="M5 13h14 M6 13a6 6 0 0 1 12 0 M12 7V5 M4 17h16" />
+      <path d="M3.75 12h16.5v.5c0 3.7-2.6 6.9-6.2 7.5h-4.1c-3.6-.6-6.2-3.8-6.2-7.5V12Z" />
+      <path d="M8.25 8.75c-2-2 2-3 0-5M15.75 8.75c-2-2 2-3 0-5" />
     </DecorativeIcon>
   );
 }
