@@ -101,7 +101,9 @@ function TableExample() {
 }
 
 const root = document.getElementById("root");
-if (!root) throw new Error("Missing test fixture root");
+if (!root) {
+  throw new Error("Missing test fixture root");
+}
 
 createRoot(root).render(
   <I18nProvider locale="en">
