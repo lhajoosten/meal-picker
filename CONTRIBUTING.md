@@ -52,6 +52,20 @@ be reliable across failures, persist an outbox record inside the transaction
 and process it separately after commit. A retryable callback must also avoid
 other non-transactional side effects that could be repeated.
 
+### Ordering consistency
+
+Orders belong to one authenticated customer and one collection day. Online
+and administrator-entered telephone orders share the same daily and meal
+capacity counters. Every confirmation, edit, cancellation and administrative
+capacity change locks the day row before changing counters. Edits check the
+order version and use a persisted idempotency key. A reduction keeps the
+original line snapshot and records cancelled quantities; added quantities
+record the currently accepted price and meal details. All amounts use exact
+integer cents. The deadline is 20:00 on the preceding day in Europe/Amsterdam.
+
+The authenticated server functions derive ownership from the session; telephone
+orders require an administrator and an active registered customer account.
+
 ## Shared UI components
 
 Use `src/components/ui/index.ts` for Meal Picker's typed components. React Aria
@@ -183,8 +197,9 @@ We prioritize **E2E and integration tests** over unit tests:
 - **Playwright (`e2e/`)**: cover real end-to-end user journeys (routing, SSR, forms, state, and business outcomes).
 - **Vitest (`src/**/*.test.{ts,tsx}`)**: focus on integration tests for server logic and complex UI interactions, plus unit tests only for genuinely tricky pure logic.
 
-The transaction integration tests require PostgreSQL. Set `TEST_DATABASE_URL`
-to a disposable test database and run `pnpm test src/server/db/index.test.ts`.
+The database integration tests require PostgreSQL. Apply the migrations to a
+disposable test database with `DATABASE_URL` set, then set `TEST_DATABASE_URL`
+to the same URL and run `pnpm test`.
 The tests create and remove their own uniquely named table and verify commit,
 rollback, isolation, savepoints and retries against the actual database. The
 regular local test suite skips these tests when `TEST_DATABASE_URL` is unset.
