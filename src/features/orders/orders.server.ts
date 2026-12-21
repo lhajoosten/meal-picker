@@ -19,6 +19,8 @@ import {
   lockOrder,
   readOrderLines,
   recordEdit,
+  requireCollectionDay,
+  requireCustomer,
   resultOf,
   updateOrder,
   type Order,
@@ -117,6 +119,8 @@ export async function confirmOrder(actor: OrderPrincipal, input: unknown) {
 
   return withTransaction(
     async (tx) => {
+      await requireCustomer(tx, customerId);
+      await requireCollectionDay(tx, request.dayId);
       const order = await insertOrder(tx, {
         customerId,
         createdBy: actor.id,

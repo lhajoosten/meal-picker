@@ -1,7 +1,7 @@
 import "@tanstack/react-start/server-only";
 import { and, eq } from "drizzle-orm";
 import type { Transaction } from "../../server/db";
-import { orderEdits, orderLines, orders } from "../../server/db/schema";
+import { accounts, menuDays, orderEdits, orderLines, orders } from "../../server/db/schema";
 import type { MenuSelection } from "../menu";
 import type { Addition } from "./orders.schema";
 import { OrderError } from "./orders.errors";
@@ -17,6 +17,24 @@ export function resultOf(order: Order): OrderResult {
     status: order.status,
     totalCents: order.totalCents,
   };
+}
+
+export async function requireCustomer(tx: Transaction, customerId: string) {
+  const [customer] = await tx
+    .select({ id: accounts.id })
+    .from(accounts)
+    .where(and(eq(accounts.id, customerId), eq(accounts.role, "user"), eq(accounts.active, true)))
+    .for("share");
+  if (!customer) {
+    throw new OrderError("not_found", "Customer account was not found.");
+  }
+}
+
+export async function requireCollectionDay(tx: Transaction, dayId: string) {
+  const [day] = await tx.select({ id: menuDays.id }).from(menuDays).where(eq(menuDays.id, dayId));
+  if (!day) {
+    throw new OrderError("not_found", "Collection day was not found.");
+  }
 }
 
 export async function insertOrder(tx: Transaction, order: typeof orders.$inferInsert) {

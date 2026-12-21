@@ -1,6 +1,7 @@
 import "@tanstack/react-start/server-only";
 import { and, eq, sql } from "drizzle-orm";
 import { z } from "zod";
+import { AuthorizationError } from "../../server/auth/errors";
 import { withTransaction, type Transaction } from "../../server/db";
 import { meals, menuDays, menuItems } from "../../server/db/schema";
 
@@ -8,6 +9,13 @@ export class MenuCapacityError extends Error {
   constructor(message = "The available capacity would be exceeded.") {
     super(message);
     this.name = "MenuCapacityError";
+  }
+}
+
+export class MenuNotFoundError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "MenuNotFoundError";
   }
 }
 
@@ -80,13 +88,16 @@ const capacitySchema = z.object({ id: z.uuid(), capacity: z.int().positive().max
 
 export async function changeDailyCapacity(actor: { role: "admin" | "user" }, input: unknown) {
   if (actor.role !== "admin") {
-    throw new MenuCapacityError("Administrator access is required.");
+    throw new AuthorizationError();
   }
   const { id, capacity } = capacitySchema.parse(input);
   return withTransaction(
     async (tx) => {
       const day = await lockMenuDay(tx, id);
-      if (!day || day.sold > capacity) {
+      if (!day) {
+        throw new MenuNotFoundError("Collection day was not found.");
+      }
+      if (day.sold > capacity) {
         throw new MenuCapacityError("Daily capacity cannot be reduced below sold portions.");
       }
       await tx.update(menuDays).set({ capacity }).where(eq(menuDays.id, id));
@@ -97,7 +108,7 @@ export async function changeDailyCapacity(actor: { role: "admin" | "user" }, inp
 
 export async function changeMealCapacity(actor: { role: "admin" | "user" }, input: unknown) {
   if (actor.role !== "admin") {
-    throw new MenuCapacityError("Administrator access is required.");
+    throw new AuthorizationError();
   }
   const { id, capacity } = capacitySchema.parse(input);
   return withTransaction(
@@ -107,10 +118,13 @@ export async function changeMealCapacity(actor: { role: "admin" | "user" }, inpu
         .from(menuItems)
         .where(eq(menuItems.id, id));
       if (!item || !(await lockMenuDay(tx, item.dayId))) {
-        throw new MenuCapacityError("Menu offering was not found.");
+        throw new MenuNotFoundError("Menu offering was not found.");
       }
       const [current] = await tx.select().from(menuItems).where(eq(menuItems.id, id));
-      if (!current || current.sold > capacity) {
+      if (!current) {
+        throw new MenuNotFoundError("Menu offering was not found.");
+      }
+      if (current.sold > capacity) {
         throw new MenuCapacityError("Meal capacity cannot be reduced below sold portions.");
       }
       await tx.update(menuItems).set({ capacity }).where(eq(menuItems.id, id));

@@ -4,6 +4,7 @@ import { eq, inArray } from "drizzle-orm";
 import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
 import type * as Database from "../../server/db";
 import {
+  accounts,
   kitchens,
   meals,
   menuDays,
@@ -42,6 +43,11 @@ describe.skipIf(!databaseUrl)("atomic ordering (PostgreSQL)", () => {
     database = await import("../../server/db");
     ordering = await import("./index");
     menu = await import("../menu");
+    await database.db.insert(accounts).values([
+      { ...customer, name: "Customer" },
+      { ...otherCustomer, name: "Other customer" },
+      { ...admin, name: "Admin" },
+    ]);
   });
 
   afterAll(async () => {
@@ -62,6 +68,9 @@ describe.skipIf(!databaseUrl)("atomic ordering (PostgreSQL)", () => {
         await database.db.delete(meals).where(inArray(meals.kitchenId, kitchenIds));
         await database.db.delete(kitchens).where(inArray(kitchens.id, kitchenIds));
       }
+      await database?.db
+        .delete(accounts)
+        .where(inArray(accounts.id, [customer.id, otherCustomer.id, admin.id]));
     } finally {
       await database?.db.$client.end();
       vi.unstubAllEnvs();
@@ -208,6 +217,54 @@ describe.skipIf(!databaseUrl)("atomic ordering (PostgreSQL)", () => {
     expect(one).toEqual(two);
     expect(one).toMatchObject({ status: "cancelled", totalCents: 0n });
     expect(await sold(dayId)).toBe(0);
+  });
+
+  it("rolls back a failed edit and serializes conflicting edits against the order version", async () => {
+    const { dayId, first, second } = await fixture(3, 3);
+    const order = await ordering.confirmOrder(customer, request(dayId, first, 2));
+    const details = await ordering.getOrder(customer, order.id);
+    const lineId = details.lines[0]?.id;
+    const edit = {
+      orderId: order.id,
+      idempotencyKey: randomUUID(),
+      expectedVersion: 1,
+      additions: [{ menuItemId: second, quantity: 3, expectedPriceCents: 1000 }],
+      removals: [{ orderLineId: lineId, quantity: 1 }],
+    };
+    await expect(ordering.editOrder(customer, edit)).rejects.toThrow(
+      "Daily capacity would be exceeded.",
+    );
+    expect(await ordering.getOrder(customer, order.id)).toEqual(details);
+    expect(await sold(dayId)).toBe(2);
+    const reduction = { ...edit, additions: [], removals: [{ orderLineId: lineId, quantity: 1 }] };
+    const outcomes = await Promise.allSettled([
+      ordering.editOrder(customer, { ...reduction, idempotencyKey: randomUUID() }),
+      ordering.editOrder(customer, { ...reduction, idempotencyKey: randomUUID() }),
+    ]);
+    expect(outcomes.filter((outcome) => outcome.status === "fulfilled")).toHaveLength(1);
+    expect(outcomes.filter((outcome) => outcome.status === "rejected")).toHaveLength(1);
+    expect(await sold(dayId)).toBe(1);
+  });
+
+  it("requires telephone orders to target an active registered customer and originate from an administrator", async () => {
+    const { dayId, first } = await fixture(4, 4);
+    const telephone = {
+      ...request(dayId, first),
+      channel: "telephone",
+      customerId: otherCustomer.id,
+    };
+    await expect(ordering.confirmOrder(customer, telephone)).rejects.toMatchObject({
+      code: "forbidden",
+    });
+    await expect(
+      ordering.confirmOrder(admin, { ...telephone, customerId: randomUUID() }),
+    ).rejects.toMatchObject({ code: "not_found" });
+    const order = await ordering.confirmOrder(admin, telephone);
+    expect(await ordering.getOrder(otherCustomer, order.id)).toMatchObject({ id: order.id });
+    await expect(ordering.getOrder(customer, order.id)).rejects.toMatchObject({
+      code: "not_found",
+    });
+    expect(await sold(dayId)).toBe(1);
   });
 
   it("rejects stale prices, unpublished items and closed days", async () => {
