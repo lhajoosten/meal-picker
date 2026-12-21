@@ -52,3 +52,9 @@ export type ConfirmOrder = z.infer<typeof confirmOrderSchema>;
 export type EditOrder = z.infer<typeof editOrderSchema>;
 export type CancelOrder = z.infer<typeof cancelOrderSchema>;
 export type Addition = z.infer<typeof additionSchema>;
+
+// Principals are supplied only by trusted server-side authentication adapters.
+export interface OrderPrincipal {
+  id: string;
+  role: "admin" | "user";
+}

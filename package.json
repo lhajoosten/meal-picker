@@ -20,7 +20,9 @@
     "deps:check": "depcruise --config .dependency-cruiser.ts src",
     "check": "oxfmt --check && oxlint && tsc --noEmit && depcruise --config .dependency-cruiser.ts src && vitest run",
     "storybook": "storybook dev --port 6006 --host localhost",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build:worker": "vite build --config vite.worker.config.ts",
+    "worker:notifications": "node dist/notification-worker/notification-worker.js"
   },
   "dependencies": {
     "@simplewebauthn/browser": "^14.2.0",

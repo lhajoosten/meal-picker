@@ -130,6 +130,23 @@ and drops its own database at the end of the run.
 AUTH_TEST_DATABASE_URL=postgres://mealpickeradmin:mealpickeradminpassword@localhost:5432/meal_picker pnpm run test:auth
 ```
 
+## Development notifications
+
+Order confirmation queues a notification in the same PostgreSQL transaction.
+Start PostgreSQL and apply migrations before running the separate worker:
+
+```bash
+pnpm run db:migrate
+pnpm run build:worker
+pnpm run worker:notifications
+```
+
+The development transport prints the message preview and stable delivery ID
+without printing the recipient email address. Run `pnpm run worker:notifications --once` to process at most one available notification and exit. Stop a
+running worker with Ctrl+C. Multiple workers can safely claim distinct pending
+notifications. Production processes require a real delivery adapter, which is
+tracked with Azure deployment in issue #11.
+
 ## Scripts
 
 | Command                    | Description                                               |

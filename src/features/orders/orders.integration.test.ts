@@ -1,18 +1,10 @@
 // @vitest-environment node
 import { randomUUID } from "node:crypto";
-import { eq, inArray } from "drizzle-orm";
-import { beforeAll, afterAll, describe, expect, it, vi } from "vitest";
+import { eq } from "drizzle-orm";
+import { beforeAll, afterAll, describe, expect, it } from "vitest";
+import { openTestDatabase } from "../../test/postgres";
 import type * as Database from "../../server/db";
-import {
-  accounts,
-  kitchens,
-  meals,
-  menuDays,
-  menuItems,
-  orderEdits,
-  orderLines,
-  orders,
-} from "../../server/db/schema";
+import { accounts, kitchens, meals, menuDays, menuItems, orders } from "../../server/db/schema";
 import type * as Ordering from "./index";
 import type * as Menu from "../menu";
 
@@ -41,12 +33,11 @@ describe.skipIf(!databaseUrl)("atomic ordering (PostgreSQL)", () => {
   let database: typeof Database;
   let ordering: typeof Ordering;
   let menu: typeof Menu;
-  const kitchenIds: string[] = [];
-  const dayIds: string[] = [];
+  let testDatabase: Awaited<ReturnType<typeof openTestDatabase>>;
 
   beforeAll(async () => {
-    vi.stubEnv("DATABASE_URL", databaseUrl);
-    database = await import("../../server/db");
+    testDatabase = await openTestDatabase(databaseUrl);
+    database = testDatabase.database;
     ordering = await import("./index");
     menu = await import("../menu");
     await database.db.insert(accounts).values([
@@ -56,38 +47,11 @@ describe.skipIf(!databaseUrl)("atomic ordering (PostgreSQL)", () => {
     ]);
   });
 
-  afterAll(async () => {
-    try {
-      if (database && dayIds.length) {
-        const ids = await database.db
-          .select({ id: orders.id })
-          .from(orders)
-          .where(inArray(orders.dayId, dayIds));
-        const orderIds = ids.map((row) => row.id);
-        if (orderIds.length) {
-          await database.db.delete(orderEdits).where(inArray(orderEdits.orderId, orderIds));
-          await database.db.delete(orderLines).where(inArray(orderLines.orderId, orderIds));
-          await database.db.delete(orders).where(inArray(orders.id, orderIds));
-        }
-        await database.db.delete(menuItems).where(inArray(menuItems.dayId, dayIds));
-        await database.db.delete(menuDays).where(inArray(menuDays.id, dayIds));
-        await database.db.delete(meals).where(inArray(meals.kitchenId, kitchenIds));
-        await database.db.delete(kitchens).where(inArray(kitchens.id, kitchenIds));
-      }
-      await database?.db
-        .delete(accounts)
-        .where(inArray(accounts.id, [customer.id, otherCustomer.id, admin.id]));
-    } finally {
-      await database?.db.$client.end();
-      vi.unstubAllEnvs();
-    }
-  });
+  afterAll(() => testDatabase?.dispose());
 
   async function fixture(dayCapacity: number, itemCapacity: number, date = "2099-12-01") {
     const kitchenId = randomUUID();
     const dayId = randomUUID();
-    kitchenIds.push(kitchenId);
-    dayIds.push(dayId);
     await database.db.insert(kitchens).values({ id: kitchenId, name: "Kitchen" });
     await database.db
       .insert(menuDays)

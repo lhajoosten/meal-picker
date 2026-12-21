@@ -1,6 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
-import { requireAuthenticated } from "../../server/auth/authorization";
+import { requireAdmin, requireAuthenticated } from "../../server/auth/authorization";
+import {
+  getOrderNotificationStatuses,
+  resendConfirmationSchema,
+  resendOrderConfirmation,
+} from "./order-notifications.server";
 import { cancelOrder, confirmOrder, editOrder, getOrder } from "./orders.server";
 import { cancelOrderSchema, confirmOrderSchema, editOrderSchema } from "./orders.schema";
 
@@ -16,3 +21,11 @@ export const cancelCustomerOrder = createServerFn({ method: "POST" })
 export const getCustomerOrder = createServerFn()
   .validator(z.uuid())
   .handler(async ({ data }) => getOrder(await requireAuthenticated(), data));
+
+export const resendCustomerOrderConfirmation = createServerFn({ method: "POST" })
+  .validator(resendConfirmationSchema)
+  .handler(async ({ data }) => resendOrderConfirmation(await requireAdmin(), data));
+
+export const getCustomerOrderNotificationStatuses = createServerFn()
+  .validator(z.uuid())
+  .handler(async ({ data }) => getOrderNotificationStatuses(await requireAdmin(), data));

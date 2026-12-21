@@ -15,6 +15,13 @@
       "when": 1797889053808,
       "tag": "0001_outgoing_nova",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797889508990,
+      "tag": "0002_fuzzy_harry_osborn",
+      "breakpoints": true
     }
   ]
 }
