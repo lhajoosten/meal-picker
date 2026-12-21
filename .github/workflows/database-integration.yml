@@ -1,0 +1,49 @@
+name: Database integration
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-integration-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_DB: meal_picker_test
+          POSTGRES_USER: meal_picker_test
+          POSTGRES_PASSWORD: meal_picker_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U meal_picker_test -d meal_picker_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 26
+      - name: Install dependencies
+        run: |
+          npm install --global --allow-scripts=pnpm pnpm@12.30.1
+          pnpm install --frozen-lockfile
+      - name: Run checks with PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgres://meal_picker_test:meal_picker_test@127.0.0.1:5432/meal_picker_test
+        run: pnpm run check
