@@ -130,6 +130,10 @@ and drops its own database at the end of the run.
 AUTH_TEST_DATABASE_URL=postgres://mealpickeradmin:mealpickeradminpassword@localhost:5432/meal_picker pnpm run test:auth
 ```
 
+Run `pnpm run test:auth:production` with the same environment variable to build the
+production server and exercise owner setup, sign-out, sign-in and secure session
+cookies against the actual Nitro output.
+
 ## Development notifications
 
 Order confirmation queues a notification in the same PostgreSQL transaction.
@@ -142,32 +146,34 @@ pnpm run worker:notifications
 ```
 
 The development transport prints the message preview and stable delivery ID
-without printing the recipient email address. Run `pnpm run worker:notifications --once` to process at most one available notification and exit. Stop a
-running worker with Ctrl+C. Multiple workers can safely claim distinct pending
+without printing the recipient email address. Run
+`pnpm run worker:notifications --once` to process at most one available
+notification and exit. Stop a running worker with Ctrl+C. Multiple workers can safely claim distinct pending
 notifications. Production processes require a real delivery adapter, which is
 tracked with Azure deployment in issue #11.
 
 ## Scripts
 
-| Command                    | Description                                               |
-| -------------------------- | --------------------------------------------------------- |
-| `pnpm dev`                 | Start development server on port 3000                     |
-| `pnpm build`               | Build client and SSR production bundles                   |
-| `pnpm run build:analyze`   | Build with Rollup bundle visualizer (`dist/stats.html`)   |
-| `pnpm run typecheck`       | Run `tsc --noEmit`                                        |
-| `pnpm run lint`            | Run `oxlint`                                              |
-| `pnpm run format`          | Format files with `oxfmt`                                 |
-| `pnpm run format:check`    | Check formatting without writing                          |
-| `pnpm run deps:check`      | Check module boundaries with `dependency-cruiser`         |
-| `pnpm test`                | Run Vitest tests once                                     |
-| `pnpm storybook`           | Start the live component catalog on port 6006             |
-| `pnpm run build-storybook` | Build the static Storybook catalog                        |
-| `pnpm run test:watch`      | Run Vitest in watch mode                                  |
-| `pnpm run test:e2e`        | Run Playwright E2E tests                                  |
-| `pnpm run test:auth`       | Run PostgreSQL-backed passkey and session browser tests   |
-| `pnpm run db:generate`     | Generate SQL migrations from the Drizzle schema           |
-| `pnpm run db:migrate`      | Apply pending SQL migrations to PostgreSQL                |
-| `pnpm run check`           | Run format check, lint, typecheck, deps check, and Vitest |
+| Command                         | Description                                               |
+| ------------------------------- | --------------------------------------------------------- |
+| `pnpm dev`                      | Start development server on port 3000                     |
+| `pnpm build`                    | Build client and SSR production bundles                   |
+| `pnpm run build:analyze`        | Build with Rollup bundle visualizer (`dist/stats.html`)   |
+| `pnpm run typecheck`            | Run `tsc --noEmit`                                        |
+| `pnpm run lint`                 | Run `oxlint`                                              |
+| `pnpm run format`               | Format files with `oxfmt`                                 |
+| `pnpm run format:check`         | Check formatting without writing                          |
+| `pnpm run deps:check`           | Check module boundaries with `dependency-cruiser`         |
+| `pnpm test`                     | Run Vitest tests once                                     |
+| `pnpm storybook`                | Start the live component catalog on port 6006             |
+| `pnpm run build-storybook`      | Build the static Storybook catalog                        |
+| `pnpm run test:watch`           | Run Vitest in watch mode                                  |
+| `pnpm run test:e2e`             | Run Playwright E2E tests                                  |
+| `pnpm run test:auth`            | Run PostgreSQL-backed passkey and session browser tests   |
+| `pnpm run test:auth:production` | Build and test authentication on the production server    |
+| `pnpm run db:generate`          | Generate SQL migrations from the Drizzle schema           |
+| `pnpm run db:migrate`           | Apply pending SQL migrations to PostgreSQL                |
+| `pnpm run check`                | Run format check, lint, typecheck, deps check, and Vitest |
 
 Lint Gate runs source and architecture analysis in CI using the pinned pnpm
 dependencies. Keep the module boundary rules and resolver options in

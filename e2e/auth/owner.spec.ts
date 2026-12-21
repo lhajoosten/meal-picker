@@ -4,35 +4,14 @@ import postgres from "postgres";
 import type * as AuthFunctionsModule from "../../src/features/auth/auth.functions";
 import { authenticationSchema, registrationSchema } from "../../src/features/auth/auth.schema";
 
+import { getCookie, virtualAuthenticator } from "./fixtures";
+
 const setupSecret = process.env.AUTH_SETUP_SECRET ?? "";
 const testDatabase = process.env.DATABASE_URL ?? "";
 const functionsPath = "/src/features/auth/auth.functions.ts";
 const sessionName = "meal_picker_session";
 const ceremonyName = "meal_picker_ceremony";
 type AuthFunctions = typeof AuthFunctionsModule;
-
-async function virtualAuthenticator(context: BrowserContext, page: Page) {
-  const cdp = await context.newCDPSession(page);
-  await cdp.send("WebAuthn.enable");
-  await cdp.send("WebAuthn.addVirtualAuthenticator", {
-    options: {
-      protocol: "ctap2",
-      transport: "internal",
-      hasResidentKey: true,
-      hasUserVerification: true,
-      isUserVerified: true,
-      automaticPresenceSimulation: true,
-    },
-  });
-}
-
-async function getCookie(context: BrowserContext, name: string) {
-  const cookie = (await context.cookies()).find((item) => item.name === name);
-  if (!cookie) {
-    throw new Error(`Expected cookie ${name}`);
-  }
-  return cookie;
-}
 
 function digest(value: string) {
   return createHash("sha256").update(value).digest("hex");

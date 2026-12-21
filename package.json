@@ -15,6 +15,7 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "test:auth": "node scripts/test-auth.ts",
+    "test:auth:production": "node scripts/test-auth.ts --production",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "deps:check": "depcruise --config .dependency-cruiser.ts src",
@@ -38,6 +39,7 @@
     "react": "^19.3.1",
     "react-aria-components": "^1.23.0",
     "react-dom": "^19.3.1",
+    "reflect-metadata": "^0.2.2",
     "tailwind-variants": "^4.1.0",
     "tailwindcss": "^4.3.5",
     "zod": "^4.6.7"
