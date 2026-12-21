@@ -18,6 +18,24 @@ Boundaries are enforced by `.dependency-cruiser.ts`:
 - Cross-feature imports must go through the target feature's `index.ts`
 - UI components must not import from `src/server/` directly
 
+### Database transactions
+
+Use `withTransaction` from `src/server/db/index.ts` at the server-side slice
+operation boundary when multiple database operations must succeed atomically.
+Repository functions participating in the operation accept an explicit
+`Transaction` parameter and execute their queries through that handle. Pass
+the same handle to each participating repository function, including reads
+that depend on uncommitted writes. Await all transactional work before the
+callback returns. A fulfilled callback commits and returns its result, while
+a thrown error or rejected promise rolls back and propagates the failure.
+
+Keep the transaction handle within the callback's lifetime. Compose repository
+operations using the existing handle when a transaction is already active.
+Perform HTTP requests, email and other external I/O before opening the
+transaction or after it successfully commits. When external delivery must
+be reliable across failures, persist an outbox record inside the transaction
+and process it separately after commit.
+
 ## Shared UI components
 
 Use `src/components/ui/index.ts` for Meal Picker's typed components. React Aria
@@ -148,6 +166,12 @@ We prioritize **E2E and integration tests** over unit tests:
 
 - **Playwright (`e2e/`)**: cover real end-to-end user journeys (routing, SSR, forms, state, and business outcomes).
 - **Vitest (`src/**/*.test.{ts,tsx}`)**: focus on integration tests for server logic and complex UI interactions, plus unit tests only for genuinely tricky pure logic.
+
+The transaction integration tests require PostgreSQL. Set `TEST_DATABASE_URL`
+to a disposable test database and run `pnpm test src/server/db/index.test.ts`.
+The tests create and remove their own uniquely named table and verify actual
+commit and rollback behavior. The regular test suite skips these tests when
+`TEST_DATABASE_URL` is unset.
 
 ## Before opening a PR
 
