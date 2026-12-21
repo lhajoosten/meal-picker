@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "producer": "1319b2c6e9e7fc74cd2d63184635aef99546ddc7",
+  "publishImage": false,
+  "repository": "lhajoosten/meal-picker",
+  "branch": "main",
+  "baseline": "09f19042c0f63e8ab32f424d7076b66a8314e4f6",
+  "source": "dab8e36f7f00d8a5f83b1624f00b9003339f4690",
+  "previousVersion": null,
+  "changes": [
+    {
+      "number": 13,
+      "title": "chore(workflows): add personal workflows for rolling-release, lint-gate & upkeep",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 14,
+      "title": "feat(docker): add compose of application and services with docker and nginx",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 15,
+      "title": "feat(db): configure PostgreSQL and Drizzle migrations",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 16,
+      "title": "feat(ui): establish React Aria component primitives",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 18,
+      "title": "feat(ui): build meal picker design system",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 20,
+      "title": "ci(lint-gate): enable package-aware architecture scans",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 21,
+      "title": "chore(lint): expand Oxlint rule coverage",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 22,
+      "title": "chore(package): add string version to package.json",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 25,
+      "title": "feat(ui): add Storybook component catalog",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 28,
+      "title": "feat(ui): expand the JSX icon library to 100 icons",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 29,
+      "title": "feat(ui): add cookbook component variants and showcase",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 31,
+      "title": "chore(tooling): add root taskfile",
+      "author": "lhajoosten",
+      "requiredAction": null
+    }
+  ],
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "35c766c97b3fc006569a2ec4daaaa8462eb934c276759e7421a122230f5fac52"
+    },
+    {
+      "path": "package.json",
+      "sha256": "2fe1cc6685d0491b22fdaf4225132fedd832f27c36e9aca1095d5c709050c96d"
+    }
+  ]
+}
