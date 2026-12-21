@@ -6,6 +6,8 @@ import { databaseUrlSchema } from "./env.schema";
 
 const serverEnvSchema = z.object({
   DATABASE_URL: databaseUrlSchema,
+  AUTH_ORIGIN: z.string().optional(),
+  AUTH_SETUP_SECRET: z.string().min(32).max(1024).optional(),
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
 });
 

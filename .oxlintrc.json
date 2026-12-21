@@ -52,7 +52,7 @@
     "import/no-unassigned-import": [
       "error",
       {
-        "allow": ["@tanstack/react-start/server-only"]
+        "allow": ["@tanstack/react-start/server-only", "reflect-metadata"]
       }
     ],
     "no-fallthrough": "error",

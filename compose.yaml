@@ -28,6 +28,8 @@ services:
       target: app
     environment:
       DATABASE_URL: postgres://mealpickeradmin:mealpickeradminpassword@db:5432/meal_picker
+      AUTH_ORIGIN: ${AUTH_COMPOSE_ORIGIN:-http://localhost:8080}
+      AUTH_SETUP_SECRET:
     depends_on:
       db:
         condition: service_healthy
