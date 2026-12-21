@@ -31,10 +31,26 @@ a thrown error or rejected promise rolls back and propagates the failure.
 
 Keep the transaction handle within the callback's lifetime. Compose repository
 operations using the existing handle when a transaction is already active.
+Use the handle's `tx.transaction(fn)` for an explicit savepoint if an inner
+operation needs independent rollback. Its successful writes still belong to
+the outer transaction and are committed only when that transaction commits.
+
+The helper uses PostgreSQL's configured default isolation level unless an
+operation supplies `isolationLevel` in the second argument. Select isolation,
+conditional updates and row locks according to the invariant being protected.
+For example, `withTransaction(fn, { isolationLevel: "serializable", retry: true })`
+allows a replay-safe operation to retry serialization failures (`40001`) and
+deadlocks (`40P01`). Retry is opt-in and limited to three total attempts with
+backoff between transactions. Each attempt re-executes the full callback using
+a new transaction. Recompute decisions from database reads within each attempt
+and let database failures propagate. Constraint violations, application errors
+and other database errors are returned to the caller without automatic retry.
+
 Perform HTTP requests, email and other external I/O before opening the
 transaction or after it successfully commits. When external delivery must
 be reliable across failures, persist an outbox record inside the transaction
-and process it separately after commit.
+and process it separately after commit. A retryable callback must also avoid
+other non-transactional side effects that could be repeated.
 
 ## Shared UI components
 
@@ -169,9 +185,12 @@ We prioritize **E2E and integration tests** over unit tests:
 
 The transaction integration tests require PostgreSQL. Set `TEST_DATABASE_URL`
 to a disposable test database and run `pnpm test src/server/db/index.test.ts`.
-The tests create and remove their own uniquely named table and verify actual
-commit and rollback behavior. The regular test suite skips these tests when
-`TEST_DATABASE_URL` is unset.
+The tests create and remove their own uniquely named table and verify commit,
+rollback, isolation, savepoints and retries against the actual database. The
+regular local test suite skips these tests when `TEST_DATABASE_URL` is unset.
+The Database integration GitHub Actions workflow provisions PostgreSQL 18 and
+runs the full check suite with the database tests enabled on pull requests and
+pushes to `main`.
 
 ## Before opening a PR
 
