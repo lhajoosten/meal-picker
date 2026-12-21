@@ -134,6 +134,24 @@ Run `pnpm run test:auth:production` with the same environment variable to build 
 production server and exercise owner setup, sign-out, sign-in and secure session
 cookies against the actual Nitro output.
 
+## Development notifications
+
+Order confirmation queues a notification in the same PostgreSQL transaction.
+Start PostgreSQL and apply migrations before running the separate worker:
+
+```bash
+pnpm run db:migrate
+pnpm run build:worker
+pnpm run worker:notifications
+```
+
+The development transport prints the message preview and stable delivery ID
+without printing the recipient email address. Run
+`pnpm run worker:notifications --once` to process at most one available
+notification and exit. Stop a running worker with Ctrl+C. Multiple workers can safely claim distinct pending
+notifications. Production processes require a real delivery adapter, which is
+tracked with Azure deployment in issue #11.
+
 ## Scripts
 
 | Command                         | Description                                               |

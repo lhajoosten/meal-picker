@@ -9,6 +9,7 @@ import {
   type LockedMenuDay,
   type MenuSelection,
 } from "../menu";
+import { queueOrderConfirmation } from "./order-notifications.server";
 import { OrderError } from "./orders.errors";
 import {
   addLine,
@@ -32,13 +33,8 @@ import {
   editOrderSchema,
   type Addition,
   type EditOrder,
+  type OrderPrincipal,
 } from "./orders.schema";
-
-// Principals are supplied only by trusted server-side authentication adapters.
-export interface OrderPrincipal {
-  id: string;
-  role: "admin" | "user";
-}
 
 function hashRequest(value: object) {
   return createHash("sha256").update(JSON.stringify(value)).digest("hex");
@@ -144,7 +140,13 @@ export async function confirmOrder(actor: OrderPrincipal, input: unknown) {
       const changes = new Map<string, number>();
       const totalCents = await addSelections(tx, { orderId: order.id, day }, lines, changes);
       await applyCapacityChanges(tx, day, changes);
-      return updateOrder(tx, order.id, { totalCents, status: "confirmed", version: 1 });
+      const result = await updateOrder(tx, order.id, {
+        totalCents,
+        status: "confirmed",
+        version: 1,
+      });
+      await queueOrderConfirmation(tx, order.id, request.contactEmail);
+      return result;
     },
     { retry: true },
   );

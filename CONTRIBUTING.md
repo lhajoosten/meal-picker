@@ -66,6 +66,27 @@ integer cents. The deadline is 20:00 on the preceding day in Europe/Amsterdam.
 The authenticated server functions derive ownership from the session; telephone
 orders require an administrator and an active registered customer account.
 
+### Transactional notifications
+
+Insert an outbox record through `enqueueNotification` using the transaction
+that accepts an order. The worker claims a record for 60 seconds, commits the
+claim, calls the transport outside the transaction with a stable delivery ID,
+and records the result only while its claim token still matches. Transport
+adapters report sent, transient failure, permanent failure or uncertain
+submission. Transient failures retry up to five total attempts with exponential
+backoff. A final abandoned claim or ambiguous submission is marked uncertain
+for explicit administrator recovery. Processing is at least once; future
+production adapters must use the delivery ID and provider-supported
+repeatability whenever possible. A sent state records transport acceptance,
+while actual recipient delivery requires provider event integration.
+
+The administrator can correct a recipient and queue one replacement for a
+failed notification. An uncertain notification requires an explicit recovery
+confirmation. Terminal notification payloads are cleared after 30 days by the
+worker, retaining the non-content delivery records. The order contact address
+is the separate order record. The console transport is development/test only;
+Azure Communication Services Email is planned with deployment in #11.
+
 ## Shared UI components
 
 Use `src/components/ui/index.ts` for Meal Picker's typed components. React Aria
@@ -199,7 +220,9 @@ We prioritize **E2E and integration tests** over unit tests:
 
 The database integration tests require PostgreSQL. Apply the migrations to a
 disposable test database with `DATABASE_URL` set, then set `TEST_DATABASE_URL`
-to the same URL and run `pnpm test`.
+to a test PostgreSQL connection that permits creating disposable databases and
+run `pnpm test`. Ordering and notification suites create and migrate separate
+test databases and remove them after execution.
 The tests create and remove their own uniquely named table and verify commit,
 rollback, isolation, savepoints and retries against the actual database. The
 regular local test suite skips these tests when `TEST_DATABASE_URL` is unset.
