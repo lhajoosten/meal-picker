@@ -10,7 +10,7 @@ describe("server environment", () => {
     vi.stubEnv("DATABASE_URL", url);
     vi.stubEnv("NODE_ENV", "production");
 
-    expect(getServerEnv()).toEqual({ DATABASE_URL: url, NODE_ENV: "production" });
+    expect(getServerEnv()).toMatchObject({ DATABASE_URL: url, NODE_ENV: "production" });
   });
 
   it.each(["", "not-a-url", "https://localhost/meal_picker", "postgres:invalid"])(

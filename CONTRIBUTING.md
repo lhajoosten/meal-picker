@@ -192,6 +192,11 @@ The Database integration GitHub Actions workflow provisions PostgreSQL 18 and
 runs the full check suite with the database tests enabled on pull requests and
 pushes to `main`.
 
+The authentication browser suite runs real passkey ceremonies using Chromium and
+a freshly migrated PostgreSQL database. Set `AUTH_TEST_DATABASE_URL` and run
+`pnpm run test:auth` as described in the README. The Database integration workflow
+also runs this suite on pull requests and pushes to `main`.
+
 ## Before opening a PR
 
 Run the full check suite:

@@ -230,3 +230,6 @@ node_modules/
 
 # Storybook static build output
 storybook-static/
+
+# Playwright test output
+test-results/
