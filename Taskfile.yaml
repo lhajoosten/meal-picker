@@ -1,0 +1,25 @@
+version: "3"
+
+tasks:
+  default:
+    desc: "List all available tasks"
+    cmds:
+      - "task --list"
+
+  sync:
+    desc: "Sync the main branch with the remote repository"
+    cmds:
+      - "git switch main && git fetch origin --prune && git pull origin main"
+    silent: true
+
+  migrate:
+    desc: "Run database migrations"
+    cmds:
+      - "pnpm db:migrate"
+    silent: true
+
+  generate:
+    desc: "Generate database client"
+    cmds:
+      - "pnpm db:generate"
+    silent: true
