@@ -2,7 +2,7 @@ name: Source complexity
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, "feat/**"]
   push:
     branches: [main]
   workflow_dispatch:

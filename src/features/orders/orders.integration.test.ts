@@ -31,6 +31,12 @@ function request(dayId: string, menuItemId: string, quantity = 1) {
   };
 }
 
+function expectOneSuccessfulOperation(outcomes: PromiseSettledResult<unknown>[], failure: object) {
+  expect(outcomes.map((outcome) => outcome.status).toSorted()).toEqual(["fulfilled", "rejected"]);
+  const rejected = outcomes.find((outcome) => outcome.status === "rejected");
+  expect(rejected?.reason).toMatchObject(failure);
+}
+
 describe.skipIf(!databaseUrl)("atomic ordering (PostgreSQL)", () => {
   let database: typeof Database;
   let ordering: typeof Ordering;
@@ -122,8 +128,7 @@ describe.skipIf(!databaseUrl)("atomic ordering (PostgreSQL)", () => {
       ordering.confirmOrder(customer, request(dayId, first)),
       ordering.confirmOrder(otherCustomer, request(dayId, first)),
     ]);
-    expect(outcomes.filter((outcome) => outcome.status === "fulfilled")).toHaveLength(1);
-    expect(outcomes.filter((outcome) => outcome.status === "rejected")).toHaveLength(1);
+    expectOneSuccessfulOperation(outcomes, { name: "MenuCapacityError" });
     expect(await sold(dayId)).toBe(1);
     expect(await database.db.select().from(orders).where(eq(orders.dayId, dayId))).toHaveLength(1);
   });
@@ -138,7 +143,7 @@ describe.skipIf(!databaseUrl)("atomic ordering (PostgreSQL)", () => {
         customerId: otherCustomer.id,
       }),
     ]);
-    expect(outcomes.filter((outcome) => outcome.status === "fulfilled")).toHaveLength(1);
+    expectOneSuccessfulOperation(outcomes, { name: "MenuCapacityError" });
     expect(await sold(dayId)).toBe(1);
   });
 
@@ -241,8 +246,7 @@ describe.skipIf(!databaseUrl)("atomic ordering (PostgreSQL)", () => {
       ordering.editOrder(customer, { ...reduction, idempotencyKey: randomUUID() }),
       ordering.editOrder(customer, { ...reduction, idempotencyKey: randomUUID() }),
     ]);
-    expect(outcomes.filter((outcome) => outcome.status === "fulfilled")).toHaveLength(1);
-    expect(outcomes.filter((outcome) => outcome.status === "rejected")).toHaveLength(1);
+    expectOneSuccessfulOperation(outcomes, { code: "version_conflict" });
     expect(await sold(dayId)).toBe(1);
   });
 
