@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "producer": "1319b2c6e9e7fc74cd2d63184635aef99546ddc7",
+  "publishImage": false,
+  "repository": "lhajoosten/meal-picker",
+  "branch": "main",
+  "baseline": "09f19042c0f63e8ab32f424d7076b66a8314e4f6",
+  "source": "787fd2a23f607f50bbff4f5486327083569fb9ef",
+  "previousVersion": null,
+  "changes": [
+    {
+      "number": 13,
+      "title": "chore(workflows): add personal workflows for rolling-release, lint-gate & upkeep",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 14,
+      "title": "feat(docker): add compose of application and services with docker and nginx",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 15,
+      "title": "feat(db): configure PostgreSQL and Drizzle migrations",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 16,
+      "title": "feat(ui): establish React Aria component primitives",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 18,
+      "title": "feat(ui): build meal picker design system",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 20,
+      "title": "ci(lint-gate): enable package-aware architecture scans",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 21,
+      "title": "chore(lint): expand Oxlint rule coverage",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 22,
+      "title": "chore(package): add string version to package.json",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 25,
+      "title": "feat(ui): add Storybook component catalog",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 28,
+      "title": "feat(ui): expand the JSX icon library to 100 icons",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 29,
+      "title": "feat(ui): add cookbook component variants and showcase",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 30,
+      "title": "feat(db): add explicit transaction lifecycle helper",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 31,
+      "title": "chore(tooling): add root taskfile",
+      "author": "lhajoosten",
+      "requiredAction": null
+    },
+    {
+      "number": 34,
+      "title": "feat(auth): implement owner passkey authentication and sessions",
+      "author": "lhajoosten",
+      "requiredAction": null
+    }
+  ],
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "3bf579f9f43ffc5075e335b810a0147122695b62799ce499f06ca571239f971c"
+    },
+    {
+      "path": "package.json",
+      "sha256": "4d055595ad5d878d24f43c5252a41567937b314d34558653ca021a0a0f200ff9"
+    }
+  ]
+}
